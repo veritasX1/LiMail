@@ -1,0 +1,16 @@
+      7 http://www.slf4j.org
+      3 http://www.w3.org
+      2 https://outlook.office.com
+      2 https://login.microsoftonline.com
+      1 https://youtrack.jetbrains.com
+      1 https://www.bouncycastle.org
+      1 https://oauth2.googleapis.com
+      1 https://mail.google.com
+      1 https://issuetracker.google.com
+      1 https://goo.gle
+      1 https://developer.android.com
+      1 https://autoconfig.
+      1 https://accounts.google.com
+      1 http://xmlpull.org
+      1 http://apache.org
+      1 http://127.0.0.1:

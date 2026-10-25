@@ -1,0 +1,21 @@
+[Desktop Entry]
+Type=Application
+Name=LiMail
+GenericName=E-Mail
+GenericName[en]=Email
+Comment=E-Mail im Stil von Apple Mail – ohne KI, ohne Tracking, deine Mails bleiben bei dir
+Comment[en]=Email in the style of Apple Mail – no AI, no tracking, your mail stays yours
+Exec=@EXEC@ %U
+Icon=io.github.veritasx1.LiMail
+Terminal=false
+Categories=Network;Email;GTK;
+Keywords=Mail;E-Mail;Email;IMAP;Post;Nachrichten;
+StartupNotify=true
+MimeType=x-scheme-handler/mailto;x-scheme-handler/limail;
+StartupWMClass=io.github.veritasx1.LiMail
+Actions=compose;
+
+[Desktop Action compose]
+Name=Neue E-Mail
+Name[en]=New Email
+Exec=@EXEC@ --verfassen

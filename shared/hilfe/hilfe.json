@@ -1,0 +1,306 @@
+{
+ "_hinweis": "Hilfe in LiMail (Karte 10a5a8ba) – eine Datei für Ubuntu und Android. Texte auf Deutsch, Übersetzungen im gemeinsamen Katalog (linux/limail/locale). \"nur\": \"ubuntu\" oder \"android\" zeigt einen Eintrag nur dort.",
+ "abschnitte": [
+  {
+   "titel": "Erste Schritte",
+   "eintraege": [
+    {
+     "titel": "Account hinzufügen",
+     "text": "Gib deinen Namen, deine E-Mail-Adresse und dein Passwort ein. LiMail findet die Server deines Anbieters selbst – bei bekannten Anbietern, ohne irgendwen zu fragen. Nur wenn das nicht klappt, fragt LiMail nach dem Eingangs- und Ausgangsserver."
+    },
+    {
+     "titel": "Gmail, iCloud und Yahoo",
+     "text": "Wenn du die Anmeldung in zwei Schritten nutzt, brauchst du für LiMail ein App-Passwort. Du erstellst es in den Konto-Einstellungen deines Anbieters und gibst es statt deines normalen Passworts ein."
+    },
+    {
+     "titel": "Anmelden mit Google oder Microsoft",
+     "text": "Ist es in deiner LiMail eingerichtet, erscheint beim Hinzufügen der Knopf „Mit Google anmelden“ oder „Mit Microsoft anmelden“. Die Anmeldung passiert in deinem Browser; LiMail sieht dein Passwort nie."
+    },
+    {
+     "titel": "Unbekanntes Zertifikat",
+     "text": "Kann LiMail die Identität eines Servers nicht prüfen – etwa bei einem eigenen Mailserver –, zeigt es das Zertifikat mit Fingerabdruck. Fahre nur fort, wenn du den Server kennst. LiMail vertraut dann genau diesem Zertifikat und fragt erneut, falls es sich ändert."
+    },
+    {
+     "titel": "Mehrere Accounts",
+     "text": "Füge weitere Accounts in den Einstellungen hinzu. „Alle Eingänge“ zeigt dann die Eingänge aller Accounts zusammen. Ein Account lässt sich vorübergehend ausschalten, ohne ihn zu entfernen."
+    }
+   ]
+  },
+  {
+   "titel": "Lesen",
+   "eintraege": [
+    {
+     "titel": "Postfächer und Favoriten",
+     "text": "Oben stehen deine Favoriten – zum Beispiel Alle Eingänge, VIP und Markiert –, darunter die Postfächer jedes Accounts. Welche Favoriten erscheinen, stellst du über „Bearbeiten“ bzw. in den Einstellungen ein."
+    },
+    {
+     "titel": "Konversationen",
+     "text": "Antworten erscheinen zusammen mit der ursprünglichen E-Mail. In der Liste zeigt eine Zahl, wie viele E-Mails dazugehören. Abschalten kannst du das in den Einstellungen unter „Nach Konversation ordnen“."
+    },
+    {
+     "titel": "Bilder und Zählpixel",
+     "text": "Bilder aus dem Internet lädt LiMail erst, wenn du auf „Laden“ tippst – einmal oder immer für diesen Absender. Zählpixel, mit denen Absender sehen könnten, ob du ihre E-Mail geöffnet hast, entfernt LiMail immer."
+    },
+    {
+     "titel": "Links",
+     "text": "Ein Link öffnet sich nie von selbst. LiMail zeigt dir zuerst, wohin er wirklich führt, und streicht Verfolgungs-Anhängsel wie utm_ oder fbclid."
+    },
+    {
+     "titel": "Anhänge",
+     "text": "Anhänge stehen unter dem Text. Ein Tipp öffnet sie mit einer passenden App; Bilder und PDFs zeigt LiMail direkt in der E-Mail."
+    },
+    {
+     "titel": "Drucken",
+     "text": "Im Menü der E-Mail findest du „Drucken“. Der Druckdialog bietet auch „Als PDF speichern“."
+    },
+    {
+     "titel": "Quelltext ansehen",
+     "nur": "ubuntu",
+     "text": "Strg+Alt+U zeigt die E-Mail so, wie sie beim Mailserver liegt – praktisch, wenn etwas seltsam aussieht."
+    }
+   ]
+  },
+  {
+   "titel": "Schreiben",
+   "eintraege": [
+    {
+     "titel": "Neue E-Mail, Antworten, Weiterleiten",
+     "text": "Neue E-Mail, Antworten, Allen antworten und Weiterleiten findest du in der Leiste bzw. im Antworten-Menü. Beim Antworten steht der Text der ursprünglichen E-Mail als Zitat darunter."
+    },
+    {
+     "titel": "Adressen vorschlagen",
+     "text": "Während du einen Namen tippst, schlägt LiMail Adressen aus deinen E-Mails vor – Menschen, denen du oft schreibst, zuerst. Dein Adressbuch wird dafür nicht gelesen."
+    },
+    {
+     "titel": "Formatieren",
+     "text": "Mit „Aa“ machst du Text fett, kursiv oder unterstrichen und legst Aufzählungen an. Formatierte E-Mails gehen als Text und HTML hinaus, damit jedes Programm sie gut anzeigt."
+    },
+    {
+     "titel": "Anhänge hinzufügen",
+     "text": "Füge Fotos und Dateien über die Büroklammer hinzu. Auf Ubuntu kannst du Dateien auch einfach in das Fenster ziehen."
+    },
+    {
+     "titel": "Signatur",
+     "text": "Pro Account kannst du in den Einstellungen eine Signatur eintragen. Ab Werk ist sie leer."
+    },
+    {
+     "titel": "Entwürfe",
+     "text": "Was du schreibst, sichert LiMail sofort auf dem Gerät. Schließt du eine angefangene E-Mail, fragt LiMail, ob sie als Entwurf ins Postfach „Entwürfe“ soll. Dort tippst du sie an und schreibst weiter."
+    },
+    {
+     "titel": "Senden widerrufen",
+     "text": "Nach dem Senden wartet die E-Mail einige Sekunden. In dieser Zeit holst du sie mit „Senden widerrufen“ zurück (auf Ubuntu auch mit Strg+Z). Die Wartezeit stellst du in den Einstellungen ein."
+    },
+    {
+     "titel": "Später senden",
+     "text": "Halte den Senden-Knopf gedrückt (Android) oder nutze den Pfeil daneben (Ubuntu) und wähle eine Zeit. Die E-Mail wartet im Postausgang und geht dann von selbst hinaus."
+    },
+    {
+     "titel": "Ohne Internet",
+     "text": "Ohne Verbindung landet eine gesendete E-Mail im Postausgang und geht hinaus, sobald du wieder online bist. Gelesene E-Mails liegen verschlüsselt auf dem Gerät, sodass du sie auch offline öffnen kannst."
+    }
+   ]
+  },
+  {
+   "titel": "Ordnen",
+   "eintraege": [
+    {
+     "titel": "Markieren",
+     "text": "Markiere wichtige E-Mails mit einem Fähnchen in einer von sieben Farben. Die Farben sind dieselben wie bei Apple Mail. Alle markierten E-Mails findest du im Favoriten „Markiert“."
+    },
+    {
+     "titel": "VIP",
+     "text": "Füge wichtige Menschen zu den VIPs hinzu. Ihre E-Mails tragen einen Stern und erscheinen gesammelt im Postfach VIP."
+    },
+    {
+     "titel": "Archivieren, Löschen, Werbung",
+     "text": "Archivieren legt eine E-Mail ins Archiv, Löschen in den Papierkorb, „In „Spam“ bewegen“ in den Ordner „Spam“. Im Ordner „Spam“ holt „Kein Spam“ eine E-Mail zurück in den Eingang."
+    },
+    {
+     "titel": "Bewegen",
+     "text": "Über „Bewegen“ wählst du ein Postfach; die zuletzt benutzten stehen oben. Auf Ubuntu ziehst du E-Mails auch einfach mit der Maus auf ein Postfach."
+    },
+    {
+     "titel": "Genauer suchen",
+     "text": "Im Suchfeld gehen UND, ODER und NICHT in Großbuchstaben, z. B. „urlaub UND fotos NICHT 2019“ oder kurz „urlaub fotos -2019“. „von: Anne“, „an:“, „kopie:“ und „betreff:“ suchen nur dort; Wörter in Anführungszeichen gehören zusammen; „02.04.23 bis 19.04.23“ zeigt nur diesen Zeitraum."
+    },
+    {
+     "titel": "Sortieren",
+     "nur": "ubuntu",
+     "text": "Hauptmenü › Sortieren nach: Datum, Von, Betreff, Größe, An, Anhänge, Markierung oder Ungelesen – aufsteigend oder absteigend. Ab Werk nach Datum, die neueste oben."
+    },
+    {
+     "titel": "Sortieren",
+     "nur": "android",
+     "text": "Im Eingang oben „…“ › „Sortieren nach“: Datum, Von, Betreff, Größe, An, Anhänge, Markierung oder Ungelesen – aufsteigend oder absteigend. Ab Werk nach Datum, die neueste oben."
+    },
+    {
+     "titel": "Erinnern",
+     "text": "„Erinnern“ bringt eine E-Mail zur gewählten Zeit wieder ganz nach oben – in einer Stunde, heute Abend, morgen oder zu einer eigenen Zeit."
+    },
+    {
+     "titel": "Stummschalten",
+     "text": "Eine stummgeschaltete Konversation meldet sich nicht mehr mit Mitteilungen. Die E-Mails kommen trotzdem an."
+    },
+    {
+     "titel": "Absender blockieren",
+     "text": "Tippe auf den Absender und wähle „Absender blockieren“. Neue E-Mails davon landen direkt im Papierkorb. Freigeben kannst du sie in den Einstellungen."
+    },
+    {
+     "titel": "Filter für Spam",
+     "nur": "ubuntu",
+     "text": "Einstellungen › Spam: LiMail markiert Spam ab Werk nur und lässt ihn im Eingang – oben in der E-Mail steht dann „Kein Spam“. Wer sicher ist, lässt ihn gleich in „Spam“ bewegen. „Spam“ und „Kein Spam“ merkt sich LiMail je Absender; „Zurücksetzen“ vergisst das wieder."
+    },
+    {
+     "titel": "Blockiert",
+     "nur": "ubuntu",
+     "text": "Einstellungen › Spam › Blockiert: E-Mails blockierter Absender gehen in den Papierkorb oder bleiben markiert im Eingang. Dort führt „Einstellungen“ oben in der E-Mail zur Liste, in der du Absender wieder freigibst."
+    },
+    {
+     "titel": "Papierkorb endgültig leeren",
+     "nur": "ubuntu",
+     "text": "Rechtsklick auf „Papierkorb“ › „Objekte endgültig löschen …“, auf „Spam“ › „Spam löschen …“ – das geht auch auf dem Server und lässt sich nicht widerrufen. Automatisch nach Zeit: Einstellungen › Accounts › dein Account."
+    },
+    {
+     "titel": "Von Mailinglisten abmelden",
+     "text": "Kommt eine E-Mail von einer Mailingliste, zeigt LiMail „Abmelden“. LiMail meldet dich auf dem Weg ab, den die Liste anbietet – immer erst nach deinem Tipp."
+    },
+    {
+     "titel": "Filter",
+     "text": "Der Filter zeigt nur, was du gerade brauchst – ab Werk die ungelesenen E-Mails. Du kannst auch nach Markiert, An mich, mit Anhang, VIP oder Heute filtern (Ubuntu: Strg+L)."
+    },
+    {
+     "titel": "Suchen",
+     "text": "Die Suche findet Wörter in Absender, Betreff und Text, auch Wortanfänge. Sie durchsucht alle Postfächer oder nur das aktuelle. Treffer sind gelb markiert."
+    },
+    {
+     "titel": "Kategorien",
+     "text": "Auf Wunsch sortiert LiMail den Eingang in „Wichtiges“, „Transaktionen“, „Neuigkeiten“ und „Werbung“ – nach festen Regeln auf dem Gerät, ohne KI. Ordnet LiMail einen Absender falsch ein, kategorisierst du ihn mit einem Tipp um."
+    },
+    {
+     "titel": "Intelligente Postfächer",
+     "text": "Ein intelligentes Postfach zeigt alle E-Mails, die zu deinen Bedingungen passen – zum Beispiel „vom Verein und mit Anhang“. Es aktualisiert sich von selbst."
+    },
+    {
+     "titel": "Regeln",
+     "text": "Regeln wirken auf neue E-Mails im Eingang: bewegen, markieren, als gelesen markieren, weiterleiten oder löschen. Du legst sie in den Einstellungen an."
+    },
+    {
+     "titel": "Nachfassen und Wichtig",
+     "text": "Hast du eine Frage geschickt und nach drei Tagen keine Antwort bekommen, holt LiMail deine E-Mail wieder nach oben. Wichtige neue E-Mails – von VIPs, mit Fristen oder mit Fragen an dich – stehen oben. Beides lässt sich abschalten."
+    }
+   ]
+  },
+  {
+   "titel": "Newsletter-Werkstatt",
+   "eintraege": [
+    {
+     "titel": "Briefpapier",
+     "text": "Wähle eines von zehn Briefpapieren – von „Familie“ und „Fest & Feier“ bis „IT & Technik“ und „Finanz & Kanzlei“. Du kannst es jederzeit wechseln; die Vorschau zeigt sofort das Ergebnis."
+    },
+    {
+     "titel": "Bausteine",
+     "text": "Ein Newsletter besteht aus Bausteinen: Überschrift, Text, Bild, Knopf und Trenner. Füge sie hinzu, verschiebe sie mit den Pfeilen und entferne sie mit dem Kreuz. {vorname} im Text wird beim Einzelversand durch den Vornamen ersetzt."
+    },
+    {
+     "titel": "Empfängerlisten",
+     "text": "Lege Listen an und füge Menschen hinzu: Adressen einfügen (eine pro Zeile) oder aus deinen E-Mails übernehmen. Die „Anrede für alle“ steht beim gemeinsamen Versand statt des Vornamens."
+    },
+    {
+     "titel": "Senden",
+     "text": "„Einzeln“ schickt jeder Person ihre eigene E-Mail mit ihrem Vornamen. „Gemeinsam“ schickt eine E-Mail mit allen in Blindkopie. Die E-Mails gehen über den Postausgang hinaus. LiMail baut nie Zählpixel oder gezählte Links ein."
+    },
+    {
+     "titel": "Abmeldungen",
+     "text": "Jede E-Mail enthält einen Abmeldelink. Antwortet jemand darauf, nimmt LiMail die Person beim nächsten Abruf von selbst aus deinen Listen. In der Liste kannst du sie auch wieder aufnehmen."
+    }
+   ]
+  },
+  {
+   "titel": "Sicherheit und Datenschutz",
+   "eintraege": [
+    {
+     "titel": "Was LiMail nie tut",
+     "text": "LiMail hat keine KI, keine Werbung, kein Tracking und keinen eigenen Server. Es spricht nur mit deinen Mailservern. Es gibt keine Käufe und keine Abos."
+    },
+    {
+     "titel": "Deine E-Mails auf dem Gerät",
+     "text": "Die E-Mails, die LiMail auf dem Gerät aufbewahrt, sind verschlüsselt. Der Schlüssel liegt im Schlüsselbund von Ubuntu bzw. im Android-Keystore, Passwörter nie im Klartext."
+    },
+    {
+     "titel": "Signieren und verschlüsseln",
+     "text": "Unter Einstellungen › Sicherheit schaltest du Verschlüsselung und Signatur ein. Dann kannst du ein S/MIME-Zertifikat importieren oder einen OpenPGP-Schlüssel erzeugen. Beim Schreiben erscheinen Siegel (signieren) und Schloss (verschlüsseln)."
+    },
+    {
+     "titel": "Wann verschlüsselt werden kann",
+     "text": "Verschlüsseln geht nur, wenn LiMail für alle Empfänger einen Schlüssel kennt. Zertifikate merkt sich LiMail aus signierten E-Mails, OpenPGP-Schlüssel reisen mit Autocrypt in den E-Mails mit. Fehlt einer, sagt LiMail, für wen."
+    },
+    {
+     "titel": "Schloss und Siegel beim Lesen",
+     "text": "Über einer verschlüsselten E-Mail steht ein Schloss, über einer signierten ein Siegel mit dem Absender. Wurde eine signierte E-Mail unterwegs verändert, zeigt LiMail das in Rot. Ein Tipp zeigt die Einzelheiten des Zertifikats."
+    }
+   ]
+  },
+  {
+   "titel": "Zusammenspiel",
+   "eintraege": [
+    {
+     "titel": "Termin erstellen",
+     "text": "Im Menü einer E-Mail legt „Termin erstellen“ einen Termin in LiCal oder deiner Kalender-App an. LiMail erkennt Datum und Uhrzeit aus dem Text; die Kalender-App zeigt alles, bevor sie etwas speichert."
+    },
+    {
+     "titel": "Als Notiz teilen",
+     "text": "„Als Notiz teilen“ gibt den Text der E-Mail an LiNotes oder eine andere App weiter (auf Ubuntu über die Zwischenablage). Ein Link führt zurück zur E-Mail."
+    },
+    {
+     "titel": "E-Mail-Links",
+     "text": "LiMail öffnet mailto-Links von Webseiten und anderen Apps im Verfassen-Fenster. Gesendet wird erst, wenn du auf Senden tippst."
+    }
+   ]
+  },
+  {
+   "titel": "Einstellungen und Tastatur",
+   "eintraege": [
+    {
+     "titel": "Neue E-Mails abrufen",
+     "text": "LiMail schaut regelmäßig nach neuen E-Mails – alle 15 Minuten, stündlich oder nur von Hand. Neue E-Mails im Eingang kommen außerdem sofort, wenn dein Mailserver das unterstützt."
+    },
+    {
+     "titel": "Mitteilungen",
+     "text": "Mitteilungen zu neuen E-Mails lassen sich abschalten oder auf VIPs beschränken. Auf dem Android-Sperrbildschirm steht nur „Neue E-Mail“, ohne Absender und Betreff."
+    },
+    {
+     "titel": "Sprache",
+     "text": "LiMail spricht Deutsch, Englisch und Französisch. Ab Werk folgt es der Sprache des Systems; in den Einstellungen kannst du sie festlegen."
+    },
+    {
+     "titel": "Tastenkürzel",
+     "nur": "ubuntu",
+     "text": "LiMail nutzt die Kürzel von Mail am Mac – mit Strg statt ⌘: Strg+N neue E-Mail, Strg+R antworten, Entf löschen, Strg+L Filter. Alle Kürzel zeigt Strg+?."
+    }
+   ]
+  }
+ ],
+ "rundgang": [
+  {
+   "symbol": "post",
+   "titel": "Willkommen bei LiMail",
+   "text": "E-Mail nach dem Vorbild von Apple Mail – für jedes normale E-Mail-Konto. Ohne KI, ohne Werbung, ohne Tracking."
+  },
+  {
+   "symbol": "schutz",
+   "titel": "Deine E-Mails bleiben bei dir",
+   "text": "LiMail spricht nur mit deinen Mailservern. Bilder aus dem Internet lädt es erst auf deinen Wunsch, Zählpixel entfernt es immer. Auf dem Gerät liegt alles verschlüsselt."
+  },
+  {
+   "symbol": "ordnung",
+   "titel": "Ordnung mit einem Tipp",
+   "text": "Markieren in sieben Farben, VIPs, Erinnern, Filter und Suche. Und wenn du willst: Kategorien, Regeln und intelligente Postfächer – alles auf dem Gerät."
+  },
+  {
+   "symbol": "start",
+   "titel": "Los geht's",
+   "text": "Füge deinen ersten Account hinzu. Die Hilfe findest du jederzeit im Menü bzw. in den Einstellungen."
+  }
+ ]
+}

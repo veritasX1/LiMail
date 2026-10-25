@@ -1,0 +1,19 @@
+Aktuelles
+Oktober 2026
+
+Hallo Erika,
+
+hier kommen die wichtigsten Neuigkeiten des Monats – kurz und übersichtlich.
+
+WAS SICH GETAN HAT
+
+Ein paar Zeilen zu dem, was neu ist, und was als Nächstes kommt.
+
+Mehr erfahren: https://beispiel.de
+
+[Ein Bild & seine <Bildunterschrift>]
+
+--
+Erna Beispiel
+Du bekommst diese E-Mail, weil du in der Liste „Freundeskreis“ von Erna Beispiel stehst.
+Abmelden: mailto:erna@beispiel.de?subject=Abmelden%3A%20Aktuelles&body=Bitte%20nehmt%20mich%20aus%20der%20Liste.

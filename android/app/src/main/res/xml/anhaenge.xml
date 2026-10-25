@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Only the folder of opened attachments is visible to other apps – and only a file the user tapped. -->
+<paths>
+    <cache-path name="anhaenge" path="anhaenge/" />
+</paths>

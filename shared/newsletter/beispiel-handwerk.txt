@@ -1,0 +1,19 @@
+Werkstatt-Post
+Schreinerei Holzmann
+
+Guten Tag Erika,
+
+der Winter kommt – jetzt ist ein guter Zeitpunkt für neue Fenster und Türen.
+
+UNSER ANGEBOT
+
+Bis Ende November messen wir kostenlos aus und beraten vor Ort.
+
+Termin vereinbaren: mailto:info@schreinerei-beispiel.de
+
+[Ein Bild & seine <Bildunterschrift>]
+
+--
+Erna Beispiel
+Du bekommst diese E-Mail, weil du in der Liste „Freundeskreis“ von Erna Beispiel stehst.
+Abmelden: mailto:erna@beispiel.de?subject=Abmelden%3A%20Werkstatt-Post&body=Bitte%20nehmt%20mich%20aus%20der%20Liste.

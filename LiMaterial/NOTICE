@@ -1,0 +1,88 @@
+LiMaterial – Copyright 2026, LiSoftware – GNU GPL v3 oder später (siehe LICENSE).
+
+LiMaterial übernimmt Werte, Formeln und Messdaten aus zwei Projekten unter der
+MIT-Lizenz (1, 2) und Shader und Werte aus einem Projekt unter der Apache-Lizenz 2.0 (3).
+Code ist, wo nicht anders vermerkt, eigene Umsetzung.
+
+1) Liquidum – https://github.com/mohamedalsamrai/liquidum (Stand 80f72b1)
+   Messung der UIKit-Tableiste in iOS 26.5 (Simulator).
+   Verwendet in: LiBewegung, LiLinse (Federn, Linse, Gel-Flex, Licht; aus
+   physics.dart, spring.dart), LiGlasUntergrund (Hell/Dunkel nach Untergrund,
+   Farbmatrix; aus appearance.dart), LiGlasToenung (aus tint.dart) und
+   LiGlasToenungTabelle (Messdaten aus tint_table.dart, als Daten übernommen).
+
+MIT License
+
+Copyright (c) 2026 Mohammed AL-Samarraie
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+2) liquid-glass-studio – https://github.com/iyinchao/liquid-glass-studio
+   Verwendet in: LiGlas (Glanzlicht aus der Farbe dahinter, Randprofil nach
+   Snellius, sRGB ↔ CIE-Lab, Dispersion im Randband).
+
+MIT License
+
+Copyright (c) 2024 Charles Yin
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+Bauweise ohne übernommenen Code: LiGlasHintergrund (Quelle als Ebene, Glas
+bricht nur seinen Ausschnitt) folgt der Idee von Kyants „backdrop“,
+https://github.com/Kyant0/AndroidLiquidGlass (Apache License 2.0).
+
+3) Kyant0/AndroidLiquidGlass „backdrop“ – https://github.com/Kyant0/AndroidLiquidGlass
+   (Version 2.0.1, Stand 65ab177), Apache License 2.0.
+   Verwendet in: LiGlasKyant (kern) und liGlasKyant (compose). Übernommen sind die
+   AGSL-Shader für Brechung und Glanz (internal/Shaders.kt: RoundedRectSDF,
+   RoundedRectRefractionShaderString, DefaultHighlightShaderString), unverändert,
+   außerdem die Werte und die Reihenfolge von vibrancy, blur, lens, Highlight und
+   Shadow. Geändert: in eine Klasse ohne Compose umgeschrieben (auch für Views),
+   deutsche Namen, Werte als Datenklasse, Polster und Verkettung nach
+   DrawBackdropNode nachgebaut. Die Bibliothek selbst ist keine Abhängigkeit.
+
+   Copyright 2025 Kyant
+
+   Licensed under the Apache License, Version 2.0 (the "License");
+   you may not use this file except in compliance with the License.
+   You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+   Unless required by applicable law or agreed to in writing, software
+   distributed under the License is distributed on an "AS IS" BASIS,
+   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   See the License for the specific language governing permissions and
+   limitations under the License.

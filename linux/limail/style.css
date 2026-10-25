@@ -1,0 +1,223 @@
+/* LiMail – the look of Mail on the Mac (macOS 15 Sequoia; Liquid Glass taken back 09.10.): Inter, light grey sidebar,
+   white list and reader, plain grey symbols in the toolbar, blue unread dots. Dark appearance through .limail-dark (set by the window). */
+
+window.limail, .limail-content, .limail-toolbar, .limail-compose {
+  font-family: Inter, "Ubuntu Sans", sans-serif;
+}
+
+/* Text colours set outright: the system theme may be dark while LiMail draws its light surfaces (and vice versa). */
+window.limail, .limail-compose, .limail-content, .limail-reader, .limail-sidebar, .limail-toolbar, .limail-banner,
+.limail-compose-text text { color: #1d1d1f; }
+.limail-dark, .limail-dark .limail-content, .limail-dark .limail-reader, .limail-dark .limail-sidebar, .limail-dark .limail-toolbar,
+.limail-dark .limail-banner, .limail-dark .limail-compose-text text { color: #f5f5f7; }
+.limail-banner button, .limail-attachment, .limail-link-button { color: inherit; }
+
+.limail-toolbar {
+  background-color: #ffffff;
+  box-shadow: none;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.07);
+  min-height: 52px;
+}
+
+.limail-content, .limail-list, .limail-list > row, .limail-reader {
+  background-color: #ffffff;
+}
+
+/* ---------- sidebar ---------- */
+.limail-sidebar {
+  background-color: #f2f2f4;
+  border-right: 1px solid rgba(0, 0, 0, 0.07);
+}
+.limail-sidebar list { background: none; }
+.limail-sidebar-heading {
+  font-size: 11px;
+  font-weight: 600;
+  color: rgba(60, 60, 67, 0.55);
+  margin: 14px 18px 3px;
+}
+.limail-sidebar row {
+  padding: 4px 10px;
+  margin: 0 8px;
+  border-radius: 7px;
+  font-size: 13px;
+  min-height: 26px;
+}
+.limail-sidebar row:hover { background-color: rgba(0, 0, 0, 0.05); }
+.limail-sidebar row:selected { background-color: rgba(0, 0, 0, 0.09); color: inherit; }
+.limail-sidebar row image.limail-box-icon { color: #007aff; }
+.limail-count { font-size: 12px; color: rgba(60, 60, 67, 0.55); font-feature-settings: "tnum"; }
+.limail-sidebar-status { font-size: 11px; color: rgba(60, 60, 67, 0.55); padding: 8px 18px; }
+.limail-drop-target { background-color: rgba(0, 122, 255, 0.18); }
+
+/* ---------- list ---------- */
+.limail-list-header { padding: 10px 16px 6px 18px; border-bottom: 1px solid rgba(0, 0, 0, 0.06); }
+.limail-list-title { font-size: 17px; font-weight: 700; }
+.limail-list-subtitle { font-size: 12px; color: rgba(60, 60, 67, 0.6); }
+.limail-list > row { padding: 0; }   /* the line between rows: .limail-row-line, from the text on like the Mac */
+.limail-list > row:selected { background-color: #0a6cff; color: #ffffff; }
+.limail-list > row:selected .limail-dim, .limail-list > row:selected .limail-date,
+.limail-list > row:selected .limail-preview { color: rgba(255, 255, 255, 0.85); }
+.limail-list > row:selected .limail-dot { background-color: #ffffff; }
+.limail-row { padding: 8px 14px 0 6px; }
+.limail-sender { font-size: 13px; font-weight: 600; }
+.limail-sender.read { font-weight: 600; }   /* macOS 15: the sender bold also once read – the dot tells unread (card ba83cec1) */
+.limail-subject { font-size: 12.5px; }
+.limail-preview { font-size: 12.5px; color: rgba(60, 60, 67, 0.62); }
+.limail-date { font-size: 12px; color: rgba(60, 60, 67, 0.55); font-feature-settings: "tnum"; }
+.limail-dim { color: rgba(60, 60, 67, 0.55); }
+.limail-dot { min-width: 9px; min-height: 9px; border-radius: 99px; background-color: #007aff; margin-top: 4px; }
+.limail-count-badge { font-size: 12px; color: #007aff; }   /* „20 ⓘ›“ like the Mac (card ba83cec1) */
+.limail-count-chevron { border: 1px solid #007aff; border-radius: 99px; padding: 2px; min-width: 8px; min-height: 8px; color: #007aff; }
+.limail-row-line { background-color: rgba(0, 0, 0, 0.08); min-height: 1px; }
+.limail-list > row:selected .limail-row-line { background-color: transparent; }
+.limail-tag { font-size: 11px; font-weight: 600; color: #007aff; }
+.limail-tag.follow { color: #ff9500; }
+.limail-tag.important { color: #ff3b30; }
+.limail-list label.junk { color: #a2845e; }   /* Apple: Spam im Eingang braun (card f9219d89) */
+.limail-list > row:selected label.junk { color: inherit; }
+.limail-list > row:selected .limail-tag { color: #ffffff; }   /* Apple: labels white on the selection */
+.limail-empty { font-size: 14px; color: rgba(60, 60, 67, 0.5); }
+
+/* Category bar (Posteingang mit Kategorien) and filter bar. */
+.limail-categories { padding: 6px 12px; }
+.limail-category { border-radius: 999px; min-height: 26px; padding: 0 12px; font-size: 12px; font-weight: 600;
+  background-color: rgba(120, 120, 128, 0.12); box-shadow: none; }
+.limail-category:checked { background-color: #007aff; color: #ffffff; }
+.limail-filterbar { padding: 4px 16px; font-size: 12px; color: #007aff; }
+
+/* ---------- toolbar buttons, search ---------- */
+/* Toolbar symbols plain and grey as on macOS 15; a soft rounded square only under the pointer. */
+.limail-tool, .limail-group > button, .limail-group > menubutton > button {
+  background: none;
+  box-shadow: none;
+  border-radius: 6px;
+  min-height: 28px;
+  min-width: 32px;
+  color: #6e6e73;
+}
+.limail-tool:hover, .limail-group > button:hover, .limail-group > menubutton > button:hover { background-color: rgba(120, 120, 128, 0.14); }
+.limail-tool:checked { background-color: rgba(120, 120, 128, 0.18); color: #1d1d1f; }
+.limail-tool:disabled, .limail-group > button:disabled { color: rgba(60, 60, 67, 0.28); }
+.limail-group { background: none; margin: 0 6px; }
+.limail-toolbar-title { font-size: 13px; font-weight: 700; }
+.limail-toolbar-subtitle { font-size: 11px; color: rgba(60, 60, 67, 0.6); }
+.limail-section { font-size: 12px; font-weight: 700; color: rgba(60, 60, 67, 0.7); padding: 10px 0 2px 0; }
+.limail-details { padding: 0; min-height: 0; background: none; box-shadow: none; font-size: 12px; color: #007aff; }
+.limail-dark .limail-toolbar-subtitle, .limail-dark .limail-section { color: rgba(235, 235, 245, 0.6); }
+.limail-dark .limail-tool:checked { color: #f5f5f7; }
+.limail-dark .limail-details { color: #0a84ff; }
+.limail-search { border-radius: 7px; min-height: 28px; background-color: rgba(120, 120, 128, 0.12); box-shadow: none; }
+
+/* ---------- reader ---------- */
+.limail-reader-empty { font-size: 15px; color: rgba(60, 60, 67, 0.45); }
+.limail-card { border-bottom: 1px solid rgba(0, 0, 0, 0.07); }
+.limail-card-head { padding: 16px 22px 10px 22px; }
+.limail-card-head.collapsed { padding-bottom: 14px; }
+.limail-avatar { border-radius: 999px; color: #ffffff; font-weight: 600; }
+.limail-head-name { font-size: 14px; font-weight: 700; color: #1d1d1f; }
+.limail-dark .limail-head-name { color: #f5f5f7; }
+.limail-head-subject { font-size: 13px; font-weight: 600; }
+.limail-head-line { font-size: 12px; color: rgba(60, 60, 67, 0.65); }
+.limail-head-date { font-size: 12px; color: rgba(60, 60, 67, 0.55); }
+.limail-link-button { padding: 0; min-height: 0; background: none; box-shadow: none; font-size: 12px; color: rgba(60, 60, 67, 0.75); }
+.limail-link-button:hover { color: #007aff; }
+.limail-banner { border-top: 1px solid rgba(0, 0, 0, 0.07); padding: 6px 0; margin: 0 22px 6px 22px; font-size: 12px;
+  color: rgba(60, 60, 67, 0.75); }
+.limail-dark .limail-banner { border-top-color: rgba(255, 255, 255, 0.08); color: rgba(235, 235, 245, 0.7); }
+.limail-banner button { font-size: 12px; min-height: 22px; padding: 0 10px; border-radius: 6px; }
+.limail-attachments { padding: 4px 22px 16px 22px; }
+.limail-attachment { border-radius: 8px; background-color: rgba(120, 120, 128, 0.1); padding: 6px 10px; font-size: 12px; }
+.limail-attachment:hover { background-color: rgba(120, 120, 128, 0.18); }
+.limail-notice { font-size: 12px; }
+.limail-problem { font-size: 13px; color: #c4271d; }
+
+/* ---------- compose window ---------- */
+window.limail-compose { background-color: #ffffff; }
+window.limail-compose.limail-dark { background-color: #1e1e1e; color: #f5f5f7; }
+.limail-compose-field { min-height: 34px; padding: 0 14px; border-bottom: 1px solid rgba(0, 0, 0, 0.07); }
+.limail-compose-label { font-size: 13px; color: rgba(60, 60, 67, 0.6); min-width: 70px; }
+.limail-compose-field entry, .limail-compose-field entry:focus-within { background: none; box-shadow: none; outline: none;
+  font-size: 13px; min-height: 30px; }
+.limail-compose-text, .limail-compose-text text { font-size: 14px; background-color: #ffffff; }
+.limail-compose-text { padding: 14px 16px; }
+/* Send: the paper plane as a plain toolbar symbol like macOS 15 Mail (no blue circle). */
+.limail-send { background: none; box-shadow: none; color: #6e6e73; border-radius: 6px; min-height: 28px; min-width: 32px; padding: 0; }
+.limail-send:hover { background-color: rgba(120, 120, 128, 0.14); }
+.limail-dark .limail-send { color: #aeaeb2; }
+.limail-send:disabled { color: rgba(60, 60, 67, 0.28); }
+.limail-dark .limail-send:disabled { color: rgba(235, 235, 245, 0.25); }
+.limail-formatbar { padding: 4px 10px; border-bottom: 1px solid rgba(0, 0, 0, 0.07); }
+.limail-formatbar button { min-height: 26px; min-width: 28px; }
+.limail-chip { border-radius: 8px; background-color: rgba(120, 120, 128, 0.12); padding: 3px 4px 3px 9px; font-size: 12px; }
+.limail-suggestions row { padding: 4px 10px; font-size: 13px; }
+.limail-bad-address { color: #ff3b30; }
+
+/* ---------- dark ---------- */
+.limail-dark .limail-toolbar { background-color: #1e1e1e; border-bottom-color: rgba(255, 255, 255, 0.07); }
+.limail-dark .limail-content, .limail-dark .limail-list, .limail-dark .limail-list > row, .limail-dark .limail-reader,
+.limail-dark .limail-compose-text, .limail-dark .limail-compose-text text { background-color: #1e1e1e; }
+.limail-dark .limail-sidebar { background-color: #262628; border-right-color: rgba(255, 255, 255, 0.06); }
+.limail-dark .limail-sidebar row:hover { background-color: rgba(255, 255, 255, 0.06); }
+.limail-dark .limail-sidebar row:selected { background-color: rgba(255, 255, 255, 0.12); }
+.limail-dark .limail-sidebar row image.limail-box-icon { color: #0a84ff; }
+.limail-dark .limail-sidebar-heading, .limail-dark .limail-count, .limail-dark .limail-sidebar-status,
+.limail-dark .limail-date, .limail-dark .limail-dim, .limail-dark .limail-list-subtitle, .limail-dark .limail-head-line,
+.limail-dark .limail-head-date, .limail-dark .limail-compose-label { color: rgba(235, 235, 245, 0.55); }
+.limail-dark .limail-preview { color: rgba(235, 235, 245, 0.6); }
+.limail-dark .limail-list > row, .limail-dark .limail-card, .limail-dark .limail-list-header,
+.limail-dark .limail-compose-field, .limail-dark .limail-formatbar { border-color: rgba(255, 255, 255, 0.07); }
+.limail-dark .limail-dot { background-color: #0a84ff; }
+.limail-dark .limail-tool, .limail-dark .limail-group > button, .limail-dark .limail-group > menubutton > button { color: #aeaeb2; }
+.limail-dark .limail-search { background-color: rgba(120, 120, 128, 0.24); }
+.limail-dark .limail-reader-empty, .limail-dark .limail-empty { color: rgba(235, 235, 245, 0.4); }
+.limail-dark .limail-problem { color: #ff6961; }
+.limail-dark .limail-link-button { color: rgba(235, 235, 245, 0.7); }
+/* Dark: the selection must come after the dark row background, which is just as specific (card 50be38b3). */
+.limail-dark .limail-list > row:selected { background-color: #0a84ff; color: #ffffff; }
+.limail-dark .limail-list > row:selected .limail-dim, .limail-dark .limail-list > row:selected .limail-date,
+.limail-dark .limail-list > row:selected .limail-preview { color: rgba(255, 255, 255, 0.85); }
+.limail-dark .limail-list > row:selected image.limail-dim { color: rgba(255, 255, 255, 0.85); }
+.limail-dark .limail-list > row:selected .limail-dot { background-color: #ffffff; }
+.limail-dark .limail-count-badge { color: #0a84ff; }
+.limail-dark .limail-count-chevron { color: #0a84ff; border-color: #0a84ff; }
+.limail-dark .limail-row-line { background-color: rgba(255, 255, 255, 0.1); }
+.limail-dark .limail-list > row:selected .limail-count-badge, .limail-dark .limail-list > row:selected .limail-count-chevron { color: #ffffff; border-color: #ffffff; }
+
+/* Verschlüsselung und Signatur: lock and seal under the header. */
+.limail-security image { color: #34c759; }
+.limail-security.bad image, .limail-security.bad label { color: #ff3b30; }
+.limail-dark .limail-security image { color: #30d158; }
+/* Not checked or key unknown: grey seal, green only for a signature that was checked (Michelle 07.10.). */
+.limail-security.neutral image, .limail-dark .limail-security.neutral image { color: alpha(currentColor, 0.55); }
+.limail-tool.limail-nocheck:checked { background: none; color: #6e6e73; }
+.limail-dark .limail-tool.limail-nocheck:checked { color: #aeaeb2; }
+.limail-compose-field dropdown > button { background: none; box-shadow: none; font-weight: 400; font-size: 13px; padding: 0 4px; min-height: 28px; }
+.limail-compose-field dropdown > button label { font-weight: 400; }
+.limail-compose-field dropdown > button:hover { background-color: rgba(120, 120, 128, 0.1); }
+.limail-list > row:selected .limail-count-badge, .limail-list > row:selected .limail-count-chevron { color: #ffffff; border-color: #ffffff; }
+.limail-list > row:selected .limail-date image, .limail-list > row:selected image.limail-dim { color: rgba(255, 255, 255, 0.85); }
+
+/* Newsletter-Werkstatt */
+.limail-stage { background-color: #e8e9ee; padding: 14px; }
+.limail-stage.dark { background-color: #000000; }
+.limail-preview-frame { border-radius: 10px; }
+.limail-swatch { border-radius: 5px; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.15); }
+.limail-template { padding: 6px 8px; border-radius: 10px; }
+.limail-template:checked { background-color: rgba(0, 122, 255, 0.14); }
+.limail-block-text { border-radius: 6px; background-color: rgba(120, 120, 128, 0.08); }
+.limail-dark .limail-stage:not(.dark) { background-color: #2a2b2f; }
+.limail-tour-icon { color: #007aff; }
+.limail-dark .limail-tour-icon { color: #0a84ff; }
+
+/* Hilfe (card 2c23e15e): Mac disclosure – closed points right („>“), open points down; Adwaita's own arrow points up. */
+/* The arrow image itself points down: turned a quarter to the right when closed, as it is when open. */
+row.limail-help-entry image.expander-row-arrow { -gtk-icon-transform: rotate(-90deg); }
+row.limail-help-entry:checked image.expander-row-arrow { -gtk-icon-transform: none; }
+row.limail-help-entry:checked image.expander-row-arrow:not(:disabled) { color: inherit; opacity: var(--dim-opacity); }  /* geöffnet grau wie am Mac, nicht Akzentblau */
+
+/* Einstellungen wie Mail auf macOS 15 (card dd83f7ad): tabs at the top, symbol above word, the chosen one blue */
+.limail-prefs-tabbar { padding: 0 8px 6px 8px; }
+.limail-prefs-tabs > button { min-width: 0; padding: 3px 4px; margin: 0 1px; border-radius: 7px; }
+.limail-prefs-tabs > button label { font-weight: 400; font-size: 12px; }
+.limail-prefs-tabs > button:checked { background-color: rgba(0, 0, 0, 0.07); color: #007aff; }
+.limail-dark .limail-prefs-tabs > button:checked { background-color: rgba(255, 255, 255, 0.1); color: #0a84ff; }

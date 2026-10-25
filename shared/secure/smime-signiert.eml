@@ -1,0 +1,63 @@
+From: Erika Beispiel <erika@limail.test>
+To: bernd@limail.test
+Subject: S/MIME signiert
+Date: Tue, 06 Oct 2026 18:00:00 +0200
+Message-ID: <s/mime-signiert@limail.test>
+MIME-Version: 1.0
+Content-Type: multipart/signed; protocol="application/pkcs7-signature"; micalg=sha-256; boundary="=_limail_180652a5070cf114eec6e8e8"
+
+This is a cryptographically signed message in MIME format.
+
+--=_limail_180652a5070cf114eec6e8e8
+Content-Type: multipart/mixed; boundary="===============4911879188284998335=="
+
+--===============4911879188284998335==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+
+Hallo Bernd,
+
+der Schlüssel liegt unter dem Blumentopf.
+
+Erika
+
+--===============4911879188284998335==
+Content-Type: application/pdf
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="plan.pdf"
+MIME-Version: 1.0
+
+JVBERi0xLjQgZXJmdW5kZW5lciBQbGFu
+
+--===============4911879188284998335==--
+
+--=_limail_180652a5070cf114eec6e8e8
+Content-Type: application/pkcs7-signature; name="smime.p7s"
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="smime.p7s"
+Content-Description: S/MIME Cryptographic Signature
+
+MIIEuQYJKoZIhvcNAQcCoIIEqjCCBKYCAQExDzANBglghkgBZQMEAgEFADALBgkqhkiG9w0BBwGg
+ggJyMIICbjCCAhSgAwIBAgIULdkIHUG4r4uSWOTPbXVtg02MWnswCgYIKoZIzj0EAwIwJDEiMCAG
+A1UEAwwZTGlNYWlsIFRlc3QtQ0EgKGVyZnVuZGVuKTAeFw0yNjEwMDUxNzA4MTRaFw0zNjEwMDMx
+NzA4MTRaMDkxFjAUBgNVBAMMDUFubmEgQmVpc3BpZWwxHzAdBgkqhkiG9w0BCQEWEGFubmFAbGlt
+YWlsLnRlc3QwggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQC0vq0DNkgbmjLIGk/w1TdZ
+xopeLJ3y1+FalL2zmpwf4ScE0+s5hhRtu9bmf+ZQhQWbvNGyfesN3jFUVA/nTd/Z7nUpi6WZ6sdT
+FQrURtUh0/BwX3H6fCmKGUkh135nvdpN6QMPjwBmPCLabVAjCuHDmlWenvMVqhkCnnvZ2YZljXjO
+Fancn/1TNOwMeNqFrNwyDIkP+VHyBGjxClwVf2r1sGBUvnvqB2lTmU/p/EJA0UqvtFrlFVKIY/J/
+herPLbCl/KkKD6c9308R9FRKWhMUeb+rFD3ml7SKwyXQnshTV9y4fGNK41neCzfqqhhzm7YrluJI
+UT7gWHMdCSrMziEfAgMBAAGjRDBCMBsGA1UdEQQUMBKBEGFubmFAbGltYWlsLnRlc3QwEwYDVR0l
+BAwwCgYIKwYBBQUHAwQwDgYDVR0PAQH/BAQDAgXgMAoGCCqGSM49BAMCA0gAMEUCIBwFd7fzaGWN
+FA//AtfvBZug8FogaAniq2IiNSMg6goTAiEAyYzdUp0pPT1KutFzdi0qfFDGxSXYxYDCDemUxEMV
+kz4xggILMIICBwIBATA8MCQxIjAgBgNVBAMMGUxpTWFpbCBUZXN0LUNBIChlcmZ1bmRlbikCFC3Z
+CB1BuK+Lkljkz211bYNNjFp7MA0GCWCGSAFlAwQCAQUAoIGhMBgGCSqGSIb3DQEJAzELBgkqhkiG
+9w0BBwEwHAYJKoZIhvcNAQkFMQ8XDTI2MTAwNjE3MDgxNVowLwYJKoZIhvcNAQkEMSIEIHbc3tLs
+WcMHy8WXQSx+QdVc5Ii81hht8tcGQK/yiYH1MDYGCSqGSIb3DQEJDzEpMCcwCwYJYIZIAWUDBAEq
+MAsGCWCGSAFlAwQBFjALBglghkgBZQMEAQIwDQYJKoZIhvcNAQEBBQAEggEAKRY86x2GzvBhQ4/Y
+3bm/isb15ptkaIDHvXdjN7M97tneuRQt7QUeK5y1SYeLtH0E5B4o99xIwx3AlOiRJBv9HtPTkRSj
+mDzAGXEcm5FLzghUWnqqEKJQdShBNyDv3qDpJvIW2JxIbZulpiG+QdpY1pDt3UsyuN5iQLG77VAO
+QJgE9FLpDp5pqGP9aJKXKrcmA/x4FILxLLV0o2Gw9K4d1CkgvlK61dBCuAmEXA8BwqVZnjn8i275
+L6bmC/njrCjSMKMAltSO+Lq33FiCqr6bPUgbt8m7xdUVuznfXbAv3Ob334+WgIAPrMYXKB3uMv++
+IIXhTdQjL5/eXqt0N3cqZw==
+
+--=_limail_180652a5070cf114eec6e8e8--

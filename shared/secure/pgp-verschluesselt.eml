@@ -1,0 +1,41 @@
+From: Erika Beispiel <erika@limail.test>
+To: bernd@limail.test
+Subject: PGP verschluesselt
+Date: Tue, 06 Oct 2026 18:00:00 +0200
+Message-ID: <pgp-verschluesselt@limail.test>
+MIME-Version: 1.0
+Content-Type: multipart/encrypted; protocol="application/pgp-encrypted"; boundary="=_limail_0942a6ca473d16fabfff764b"
+
+This is an OpenPGP/MIME encrypted message (RFC 4880 and 3156)
+--=_limail_0942a6ca473d16fabfff764b
+Content-Type: application/pgp-encrypted
+Content-Description: PGP/MIME version identification
+
+Version: 1
+
+--=_limail_0942a6ca473d16fabfff764b
+Content-Type: application/octet-stream; name="encrypted.asc"
+Content-Description: OpenPGP encrypted message
+Content-Disposition: inline; filename="encrypted.asc"
+
+-----BEGIN PGP MESSAGE-----
+
+hF4DwoYgPsqrOccSAQdAGvxG2G7+8jQn/sGoH7GjMCeIXM4pYfLgOSCkcd//ixMw
+RuhqdHi419HDuCF0d7TBLRPyxOSalT4ZgzpzwPumG6v6wG+QdUEkZ6TVcjVrW3G1
+hF4DKe/g/8GfJRYSAQdA9vMSXcisptR/flXl2DwE3kEEN81zmhRl9gS4crxiag8w
+x5uie30cDQt45/fo9gM2/iCNafNE68Umj8RGUdnwZRVsNiZQrVREscfcHyVjVkZ1
+0sE3AQ/YtNjaAgLLPY/5SPK+pMr4AGryKlFOFh8IDPepmStMEjjU19JHOpqbAMrq
+HiNlYiZQPBa7dx2yIMFxiB2rt8aQ+sRPHNEc86YkVYreAQAvUHJbGD1UTDooJKF6
+z+NKZKSgqpFKnuIfDm/bGbkR7asxDcKrxZcs9A9Y+1XCmHi7H6dPF52FNdqrNh47
+7muj32IyASrSJzJVKNgjscmcxM0E8klRbZ0Wp6c0tuwTe+4oFD4UMiJrZl3Lg7IJ
+2SrXXdEhnDdEqNMPvOt+uvSWaJL0PNIzoMfljeyXFKIxbYXYOTvEB/wN7bfgsgaK
+1AiChEF4/hOKFxZHtPCg0nyWicsoUdozHgtHcmkcG/06ICuDk4wuk+whwRChf9kG
+QtUlql0Aju5D7hzCw3wkCWIbgSFyt+XXwLJXZgCnWKBvhFlycaPJJNtAiY6dIIBA
+Mv3mk8nc6uP/yc5hC1XN1EcwfmneMo0qH0FFXJKB3lQPmi9s/M8AsoR7mxN4I2uI
+sw2oHqEgGIK6znCO6kEcwvUXS5HA9RxNPcjFOQGgUoVfhZgmpjYUpU6ybjj3GQM6
+BZ2fFzWgq0zvLI4b1SNYd1bUndeLxBC9t8hUwubX+ocFax6qj6FTvOmTlDpfaeGM
+M1lbZckn3NVH5U5+wfOHyQnL/+bBC5kL8b8=
+=+MTs
+-----END PGP MESSAGE-----
+
+--=_limail_0942a6ca473d16fabfff764b--

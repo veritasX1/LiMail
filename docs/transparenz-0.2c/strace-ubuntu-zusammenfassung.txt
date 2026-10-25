@@ -1,0 +1,23 @@
+LiMail Ubuntu – Netzverbindungen unter strace -f -e trace=connect,sendto (25.10.2026)
+Testreihen: test_core, test_gui, test_secure, test_oauth, test_newsletter
+
+Netzverbindungen (AF_INET/AF_INET6) nach Ziel:
+    227 sa_family=AF_INET, sin_addr=inet_addr("127.0.0.1")
+
+AF_INET gesamt: 227
+AF_INET6 gesamt: 0
+Port 53 (DNS): 0
+
+Lokale Unix-Sockets (Art, Anzahl):
+     52 gnupg/…/S.gpg-agent
+     12 bus
+      8 at-spi/bus
+      7 webkitgtk/bus
+      7 webkitgtk/at-spi-bus
+      3 wayland-0
+      2 sun_path="/var/run/nscd/socket
+      2 sun_path="/run/dbus/system_bus_socket
+      2 pulse/native
+      1 sun_path="~/.lttng/lttng-ust-sock-8
+      1 sun_path="/var/run/lttng/lttng-ust-sock-8
+      1 sun_path="/tmp/tmpv6iuifgc/wayland-0

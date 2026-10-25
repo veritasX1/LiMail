@@ -1,0 +1,14 @@
+{
+ "text": "Hallo Bernd,\n\nder Schlüssel liegt unter dem Blumentopf.\n\nAnna",
+ "anhang": "plan.pdf",
+ "p12_passwort": "test",
+ "pgp_passphrase": {
+  "erika": "pass-erika",
+  "bernd": "pass-bernd"
+ },
+ "pgp_fingerprint": {
+  "erika": "4523458883F9FDD12A66E4CBA87450BDE0C26815",
+  "bernd": "E98E9DEDCFF9AEDD11CE57ADF91AE4958054A579"
+ },
+ "hinweis": "Erfundene Personen und Schlüssel nur für Tests (Karte a43b03f3). Mit make_secure_fixtures.py erneuern."
+}

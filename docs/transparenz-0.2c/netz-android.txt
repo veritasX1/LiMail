@@ -1,0 +1,6 @@
+Android, LiMail 0.2c (Abnahme-Fassung, Testkonto), 25.10.2026: 70 Stichproben von /proc/net/{tcp,tcp6,udp,udp6}, gefiltert auf die Benutzerkennung der App, während eines Abgleichs.
+
+Treffer  Ziel                                   Port
+197      Mailserver des Testkontos (IMAPS)      993
+
+Andere Ziele: keine. (Die Adresse des Testservers ist hier bewusst nicht genannt.)

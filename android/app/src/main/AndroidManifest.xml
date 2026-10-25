@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Only the user's own mail servers – no other network use. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- To notice when WLAN or mobile data is back (try again, send what waits). -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- New mail: asked once after the first account, like Apple; off = no notifications, everything else works. -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- Kontaktfotos: only asked when the user switches them on in Einstellungen; read only, never sent anywhere. -->
+    <uses-permission android:name="android.permission.READ_CONTACTS" />
+    <!-- Push (only if chosen): an open connection to the user's own mail server, shown as a silent notification. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_REMOTE_MESSAGING" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+
+    <application
+        android:name=".LiMailApp"
+        android:allowBackup="false"
+        android:dataExtractionRules="@xml/no_backup"
+        android:icon="@mipmap/ic_launcher"
+        android:label="${appLabel}"
+        android:enableOnBackInvokedCallback="true"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.LiMail">
+        <!-- Wertekompass: the system WebView sends Google no usage metrics from LiMail, whatever the phone's diagnostics
+             setting (card 61aadb79). Safe Browsing is off in MailView already. -->
+        <meta-data android:name="android.webkit.WebView.MetricsOptOut" android:value="true" />
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:configChanges="fontScale|density|uiMode|orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden"
+            android:windowSoftInputMode="adjustResize">
+            <!-- Schriftgröße, Hell/Dunkel, Drehen: Compose zeichnet neu, die App bleibt wo sie ist – wie iOS (Michelle 07.10.). -->
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <!-- Zusammenspiel (card 70d42583, docs/ZUSAMMENSPIEL.md): only these hand-overs come in, each opens the sheet. -->
+            <intent-filter>
+                <action android:name="android.intent.action.SENDTO" />
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="mailto" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <action android:name="android.intent.action.SEND_MULTIPLE" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="*/*" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="limail" android:host="message" />
+            </intent-filter>
+        </activity>
+        <receiver android:name=".NotificationActions" android:exported="false" />
+        <receiver android:name=".MailWidgetReceiver" android:exported="true" android:label="@string/widget_name">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/mail_widget" />
+        </receiver>
+        <activity android:name=".WidgetSetup" android:exported="true" android:theme="@style/Theme.LiMail">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" /></intent-filter>
+        </activity>
+        <receiver android:name=".BootReceiver" android:exported="false">
+            <intent-filter><action android:name="android.intent.action.BOOT_COMPLETED" /></intent-filter>
+        </receiver>
+        <service android:name=".PushService" android:exported="false" android:foregroundServiceType="remoteMessaging" />
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.anhaenge"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/anhaenge" />
+        </provider>
+    </application>
+</manifest>

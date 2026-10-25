@@ -1,0 +1,46 @@
+From: Erika Beispiel <erika@limail.test>
+To: bernd@limail.test
+Subject: PGP signiert
+Date: Tue, 06 Oct 2026 18:00:00 +0200
+Message-ID: <pgp-signiert@limail.test>
+MIME-Version: 1.0
+Content-Type: multipart/signed; micalg=pgp-sha256; protocol="application/pgp-signature"; boundary="=_limail_908074ddaeca75ee7dbe3e7e"
+
+This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
+--=_limail_908074ddaeca75ee7dbe3e7e
+Content-Type: multipart/mixed; boundary="===============7310251032520295691=="
+
+--===============7310251032520295691==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+
+Hallo Bernd,
+
+der Schlüssel liegt unter dem Blumentopf.
+
+Erika
+
+--===============7310251032520295691==
+Content-Type: application/pdf
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="plan.pdf"
+MIME-Version: 1.0
+
+JVBERi0xLjQgZXJmdW5kZW5lciBQbGFu
+
+--===============7310251032520295691==--
+
+--=_limail_908074ddaeca75ee7dbe3e7e
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYIAB0WIQRFI0WIg/n90Spm5MuodFC94MJoFQUCasUrBwAKCRCodFC94MJo
+Fc6xAQCNt9clOxXM/E4CGST71gRiDqIMs8H4Ia53K+YOf+CI0AEAiTngL6ec8sqU
+/6YgccXM4c15LP1j0RGzdxiw3ruZvwM=
+=7Gm9
+-----END PGP SIGNATURE-----
+
+--=_limail_908074ddaeca75ee7dbe3e7e--

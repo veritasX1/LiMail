@@ -1,0 +1,21 @@
+Release Notes 4.2
+Produkt-Update · Oktober 2026
+
+Hallo Erika,
+
+Version 4.2 ist da – schneller, sicherer und mit Ende-zu-Ende-Verschlüsselung für alle Projekte.
+
+NEU IN DIESER VERSION
+
+• Synchronisation 40 % schneller
+• Zwei-Faktor-Anmeldung mit Hardware-Schlüsseln
+• Neue Programmierschnittstelle für Exporte
+
+Changelog lesen: https://beispiel.dev/changelog
+
+[Ein Bild & seine <Bildunterschrift>]
+
+--
+Erna Beispiel
+Du bekommst diese E-Mail, weil du in der Liste „Freundeskreis“ von Erna Beispiel stehst.
+Abmelden: mailto:erna@beispiel.de?subject=Abmelden%3A%20Release%20Notes%204.2&body=Bitte%20nehmt%20mich%20aus%20der%20Liste.
