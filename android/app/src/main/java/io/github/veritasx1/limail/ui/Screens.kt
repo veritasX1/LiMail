@@ -1436,7 +1436,12 @@ fun ReadingScreen(model: AppModel, mail: Stored) {
                 val text = body?.text
                 if (body?.raw == true) BasicText(tr("Diese E-Mail ist ungewöhnlich aufgebaut – hier ihr Text, so wie er ankam."),
                     style = style(13f, 400, colors.secondary), modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 12.dp))
-                if (text == null) {
+                if (text == null && body != null) {
+                    // Geladen, aber ohne Textteil (nur ein Anhang, z. B. ein DMARC-Bericht; card 65862a34): kein
+                    // „Wird geladen“ – wie Apple nur die Anhänge, und gibt es keine, ein ruhiger Satz.
+                    if (body?.attachments.isNullOrEmpty()) BasicText(tr("Diese E-Mail hat keinen Text."),
+                        style = style(15f, 400, colors.secondary), modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 16.dp))
+                } else if (text == null) {
                     // Never a dead end: what the phone already knows, why the rest is missing, and a way on.
                     if (mail.preview.isNotBlank()) BasicText(mail.preview, style = style(17f, 400, colors.label),
                         modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 16.dp))

@@ -50,6 +50,39 @@ def data_dir():
     return Path(os.environ.get("XDG_DATA_HOME") or Path.home() / ".local" / "share") / "limail"
 
 
+class DatabaseLocked(RuntimeError):
+    """The keyring has a key, but not the one the database was sealed with (card 2bee39c9)."""
+
+
+def key_opens(text, folder=None):
+    """The key as the keyring shows it (base64), if it opens the sealed database here – else None (card 2bee39c9)."""
+    import base64
+    try:
+        key = base64.b64decode("".join(text.split()), validate=True)
+        if len(key) != 32:
+            return None
+        sealed = ((Path(folder) if folder else data_dir()) / "mails.db.enc").read_bytes()
+        n = len(MAGIC)
+        if not sealed.startswith(MAGIC):
+            return None
+        AESGCM(key).decrypt(sealed[n:n + 12], sealed[n + 12:], b"mails.db")
+        return key
+    except (ValueError, OSError, InvalidTag):
+        return None
+
+
+def set_aside(folder=None):
+    """Start over without losing anything (card 2bee39c9): the unreadable database and its texts get a dated name next to
+    them, byte for byte as they were. Returns the new name of the database."""
+    folder = Path(folder) if folder else data_dir()
+    stamp = time.strftime("%Y-%m-%d-%H%M%S")
+    moved = folder / f"mails.db.enc.unlesbar-{stamp}"
+    (folder / "mails.db.enc").rename(moved)
+    if (folder / "texte").exists():
+        (folder / "texte").rename(folder / f"texte.unlesbar-{stamp}")
+    return moved
+
+
 @dataclass
 class Account:
     id: int
@@ -186,7 +219,7 @@ class MailStore:
         try:
             data = self.unseal(path.read_bytes(), b"mails.db")
         except (InvalidTag, ValueError) as error:
-            raise RuntimeError("Die Mail-Datenbank lässt sich mit dem Schlüssel aus dem Schlüsselbund nicht öffnen.") from error
+            raise DatabaseLocked("Die Mail-Datenbank lässt sich mit dem Schlüssel aus dem Schlüsselbund nicht öffnen.") from error
         with self.lock:
             self.db.deserialize(data)
             self._upgrade()

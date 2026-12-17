@@ -20,8 +20,8 @@ android {
         applicationId = "io.github.veritasx1.limail"
         minSdk = 26
         targetSdk = 35
-        versionCode = 28
-        versionName = "0.2c"
+        versionCode = 31
+        versionName = "0.2f"
     }
 
     signingConfigs {
@@ -71,10 +71,10 @@ android {
         compose = true
     }
 
-    // Bewegungen aller Li-Apps (card f97a1bd3): LiMaterial als gemeinsamer Quellordner (LiMaterial/README.md)
+    // Bewegungen aller Li-Apps (card f97a1bd3): LiMaterial als gemeinsamer Quellordner (~/LiMaterial/README.md)
     sourceSets["main"].java.srcDirs(
-        "../../LiMaterial/kern/src",
-        "../../LiMaterial/compose/src",
+        "../../../LiMaterial/kern/src",
+        "../../../LiMaterial/compose/src",
     )
 
     testOptions {
@@ -151,3 +151,6 @@ dependencies {
     testImplementation("com.icegreen:greenmail-junit4:2.1.3")
     debugImplementation("androidx.compose.ui:ui-test-manifest")
 }
+
+// Mike (M1) hat nur JDK 21: Kotlin passend zu compileOptions auf 17 (wie LiDio).
+kotlin { compilerOptions { jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17) } }

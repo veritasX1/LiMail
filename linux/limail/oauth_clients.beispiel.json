@@ -1,5 +1,0 @@
-{
- "_hinweis": "Vorlage. Mit eigenen Registrierungen als oauth_clients.json daneben ablegen, dann bieten Ubuntu und Android (beim Bauen kopiert) die Anmeldung mit Google bzw. Microsoft an. Ohne die Datei bleibt das aus und LiMail nutzt App-Passwörter.",
- "google": {"client_id": "DEINE-ID.apps.googleusercontent.com", "client_secret": "DEIN-SECRET"},
- "microsoft": {"client_id": "DEINE-ANWENDUNGS-ID"}
-}

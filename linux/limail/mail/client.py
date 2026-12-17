@@ -208,6 +208,19 @@ def related_of(headers):
     return list(dict.fromkeys(reply + refs[::-1]))
 
 
+def without_bcc(raw):
+    """The bytes without any Bcc or Resent-Bcc header line (folded ones too, and the old „Bcc :“ of RFC 5322 §4.5.3 – Michelle
+    25.10.) – the body stays byte for byte."""
+    cut = re.search(rb"\r?\n\r?\n", raw)
+    head, rest = (raw[:cut.start()], raw[cut.start():]) if cut else (raw, b"")
+    lines = re.split(rb"\r?\n(?![ \t])", head)
+    kept = [line for line in lines if not re.match(rb"(?i)(resent-)?bcc[ \t]*:", line)]
+    if len(kept) == len(lines):
+        return raw
+    newline = b"\r\n" if b"\r\n" in head else b"\n"
+    return newline.join(kept) + rest
+
+
 def addresses(value):
     return [a for _n, a in email.utils.getaddresses([text_of(value)]) if a]
 
@@ -735,7 +748,8 @@ class MailClient:
                 # Short rounds so running() is honoured; servers end an IDLE after about 30 minutes anyway.
                 with conn.idle(duration=min(refresh_minutes * 60, 60)) as responses:
                     for typ, data in responses:
-                        if typ == "EXISTS" or typ == "RECENT":
+                        # FETCH/EXPUNGE: read or deleted elsewhere (am Handy) – the dock number follows (4b9e04a4)
+                        if typ in ("EXISTS", "RECENT", "FETCH", "EXPUNGE"):
                             on_new()
                             break
         return True
@@ -777,7 +791,9 @@ class MailClient:
 
     def send_raw(self, raw, sender, recipients, sent_mailbox=None, bcc=None):
         """Sends finished bytes (signed or encrypted mails must leave exactly as they were made). bcc: the Bcc line for
-        the own copy in "Gesendet" only – it never goes over the wire."""
+        the own copy in "Gesendet" only – it never goes over the wire, and neither does one inside [raw] (a redirected
+        own mail from „Gesendet“ carries one – Michelle 25.10.: it gave the blind copies away)."""
+        raw = without_bcc(raw)
         conn = self._connect_smtp()
         try:
             conn.sendmail(sender, recipients, raw)

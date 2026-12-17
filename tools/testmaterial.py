@@ -152,19 +152,15 @@ def big_mail(megabytes=15):
 
 
 def deliver(account):
-    """Puts kaputt.eml and gross.eml into the account's inbox byte for byte (IMAP APPEND) on an own test server:
-    LIMAIL_TESTSERVER (host:port) and LIMAIL_TESTPASSWORT must be set."""
+    """Puts kaputt.eml and gross.eml into the account's inbox byte for byte (IMAP APPEND, home network)."""
     import imaplib
-    import os
     import ssl
-    server, secret = os.environ.get("LIMAIL_TESTSERVER"), os.environ.get("LIMAIL_TESTPASSWORT")
-    if not server or not secret:
-        raise SystemExit("deliver braucht einen eigenen Testserver: LIMAIL_TESTSERVER=host:port und LIMAIL_TESTPASSWORT setzen.")
-    host, _sep, port = server.partition(":")
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from altpost import password
     ctx = ssl.create_default_context()
-    ctx.check_hostname, ctx.verify_mode = False, ssl.CERT_NONE   # own test certificate
-    imap = imaplib.IMAP4_SSL(host, int(port or 993), ssl_context=ctx)
-    imap.login(f"{account}@limail.test", secret)
+    ctx.check_hostname, ctx.verify_mode = False, ssl.CERT_NONE   # own test certificate, home network only
+    imap = imaplib.IMAP4_SSL("192.0.2.20", 1993, ssl_context=ctx)
+    imap.login(f"{account}@limail.test", password(account))
     for name in ("kaputt.eml", "gross.eml"):
         print(name, imap.append("INBOX", "", imaplib.Time2Internaldate(time.time()), (OUT / name).read_bytes())[0])
     imap.logout()

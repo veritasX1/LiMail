@@ -23,7 +23,8 @@ from . import theme
 from .backend import Backend
 from .i18n import _
 from .model import Model
-from .store import MailStore
+from .store import DatabaseLocked, MailStore
+from .vault import KeyMissing
 
 APP_ID = "io.github.veritasx1.LiMail"
 HERE = Path(__file__).resolve().parent
@@ -106,9 +107,12 @@ class Application(Adw.Application):
         if self.model is not None:
             return
         if self.store is None:
+            from .store import data_dir
             from .vault import KeyringVault
-            self.vault = KeyringVault()
-            self.store = MailStore(self.vault.database_key())
+            self.vault = KeyringVault(os.environ.get("LIMAIL_PROFIL") or "standard")
+            # A sealed database without its key stays as it is – no fresh key that could never open it (card 2bee39c9).
+            sealed = (data_dir() / "mails.db.enc").exists()
+            self.store = MailStore(self.vault.database_key(create=not sealed))
         self.backend = self.backend or Backend(self.store, self.vault, inbox_first=True)
 
         def background(work):
@@ -128,6 +132,13 @@ class Application(Adw.Application):
         args = command_line.get_arguments()[1:]
         try:
             self._ensure()
+        except (KeyMissing, DatabaseLocked) as error:
+            self.store = None
+            if getattr(self, "locked_window", None) is not None and self.locked_window.get_visible():
+                self.locked_window.present()
+            else:
+                self._locked(missing=isinstance(error, KeyMissing))
+            return 1
         except Exception as error:   # keyring locked or missing: say so instead of a stack trace
             self._fatal(str(error))
             return 1
@@ -146,11 +157,123 @@ class Application(Adw.Application):
             self.window.restore_drafts()
         return 0
 
-    def _fatal(self, text):
+    def _bare_window(self, content, width, height):
+        """A window for what stands before the mail window (card 2bee39c9, Michelle: HIG): header bar with the window
+        buttons but no title, Esc closes."""
         load_css()
-        window = Adw.ApplicationWindow(application=self, title="LiMail", default_width=520, default_height=240)
+        window = Adw.ApplicationWindow(application=self, title="LiMail", default_width=width, default_height=height)
+        view = Adw.ToolbarView(content=content)
+        view.add_top_bar(Adw.HeaderBar(show_title=False))
+        window.set_content(view)
+        keys = Gtk.ShortcutController()
+        keys.add_shortcut(Gtk.Shortcut(trigger=Gtk.ShortcutTrigger.parse_string("Escape"),
+                                       action=Gtk.CallbackAction.new(lambda *_a: window.close() or True)))
+        window.add_controller(keys)
+        return window
+
+    def _fatal(self, text):
         status = Adw.StatusPage(title=_("LiMail kann nicht starten"), description=text, icon_name="dialog-warning-symbolic")
-        window.set_content(status)
+        self._bare_window(status, 520, 440).present()
+
+    def _locked(self, missing):
+        """The database is there but its key is not (card 2bee39c9): say what happened, that nothing was changed, and offer
+        a way out – enter the key from the old computer, or start over with the old database set aside."""
+        from .store import data_dir
+        cause = _("Auf diesem Computer liegt eine verschlüsselte Mail-Datenbank, aber der passende Schlüssel fehlt im "
+                  "Schlüsselbund – zum Beispiel nach dem Umzug auf einen neuen Computer.") if missing else \
+            _("Der Schlüssel im Schlüsselbund passt nicht zur Mail-Datenbank auf diesem Computer – zum Beispiel, weil die "
+              "Datenbank von einem anderen Computer stammt.")
+        text = cause + "\n\n" + _("LiMail hat nichts verändert.") + "\n\n" + \
+            _("Gib den Schlüssel vom alten Computer ein. Oder beginne neu: Die alte Datenbank wird beiseitegelegt, nicht "
+              "gelöscht, und LiMail holt deine E-Mails wieder vom Server. Nur was allein auf dem alten Computer lag – "
+              "Entwürfe, Regeln, Einstellungen – fehlt dann.")
+        status = Adw.StatusPage(title=_("Mail-Datenbank lässt sich nicht öffnen"), description=text,
+                                icon_name="dialog-password-symbolic")
+        window = self._bare_window(status, 560, 700)
+
+        def started():
+            window.close()
+            self.activate()
+            self.window.restore_drafts()
+
+        def enter_key(_button):
+            dialog = Adw.AlertDialog(heading=_("Schlüssel vom alten Computer"),
+                                     body=_("Öffne auf dem alten Computer „Passwörter und Verschlüsselung“ (Seahorse), dort "
+                                            "„Anmeldung“ › „LiMail – Schlüssel der Mail-Datenbank“. Zeige das Passwort, "
+                                            "kopiere es und füge es hier ein. LiMail prüft es an der Datenbank, bevor es "
+                                            "den Schlüssel speichert."))
+            entry = Adw.PasswordEntryRow(title=_("Schlüssel"))
+            group = Adw.PreferencesGroup()
+            group.add(entry)
+            dialog.set_extra_child(group)
+            dialog.add_response("cancel", _("Abbrechen"))
+            dialog.add_response("go", _("Übernehmen"))
+            dialog.set_response_appearance("go", Adw.ResponseAppearance.SUGGESTED)
+            dialog.set_default_response("go")
+            dialog.set_close_response("cancel")
+
+            def answered(_d, response):
+                if response != "go":
+                    return
+                from .store import key_opens
+                key = key_opens(entry.get_text())
+                if key is None:
+                    wrong = Adw.AlertDialog(heading=_("Dieser Schlüssel passt nicht"),
+                                            body=_("Mit diesem Schlüssel lässt sich die Mail-Datenbank nicht öffnen. "
+                                                   "Gespeichert wurde nichts."))
+                    wrong.add_response("ok", _("OK"))
+                    wrong.present(window)
+                    return
+                self.vault.set_database_key(key)
+                try:
+                    self._ensure()
+                except Exception as error:
+                    window.close()
+                    self._fatal(str(error))
+                    return
+                started()
+            dialog.connect("response", answered)
+            dialog.present(window)
+
+        def start_over(_button):
+            dialog = Adw.AlertDialog(heading=_("Neu beginnen?"),
+                                     body=_("Die alte Datenbank bleibt als „{name}“ im Ordner liegen. LiMail beginnt leer und "
+                                            "holt die E-Mails neu vom Server.").format(name="mails.db.enc.unlesbar-…"))
+            dialog.add_response("cancel", _("Abbrechen"))
+            dialog.add_response("go", _("Neu beginnen"))
+            dialog.set_response_appearance("go", Adw.ResponseAppearance.DESTRUCTIVE)
+            dialog.set_default_response("cancel")
+            dialog.set_close_response("cancel")
+
+            def answered(_d, response):
+                if response != "go":
+                    return
+                from .store import set_aside
+                set_aside()
+                try:
+                    self._ensure()
+                except Exception as error:
+                    window.close()
+                    self._fatal(str(error))
+                    return
+                started()
+            dialog.connect("response", answered)
+            dialog.present(window)
+
+        buttons = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12, halign=Gtk.Align.CENTER)
+        key = Gtk.Button(label=_("Schlüssel eingeben …"), css_classes=["pill", "suggested-action"])
+        key.connect("clicked", enter_key)
+        row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=12, homogeneous=True)
+        folder = Gtk.Button(label=_("Ordner zeigen"), css_classes=["pill"])
+        folder.connect("clicked", lambda _b: Gtk.FileLauncher.new(Gio.File.new_for_path(str(data_dir()))).launch(window, None, None, None))
+        fresh = Gtk.Button(label=_("Neu beginnen"), css_classes=["pill", "destructive-action"])
+        fresh.connect("clicked", start_over)
+        row.append(folder)
+        row.append(fresh)
+        buttons.append(key)
+        buttons.append(row)
+        status.set_child(buttons)
+        self.locked_window = window
         window.present()
 
     def do_activate(self):
@@ -160,6 +283,8 @@ class Application(Adw.Application):
             self.window = MailWindow(self, self.model)
             self.push = Push(self)
             self.model.listen(lambda what: what in ("sidebar", "mails") and self.push.update())
+            self.model.listen(lambda what: what in ("sidebar", "mails", "settings") and self.update_dock())
+            GLib.idle_add(lambda: self.update_dock() and False)
             if not self.model.accounts():
                 if self.model.store.setting("rundgang_gesehen") != "1":
                     # Rundgang (card 10a5a8ba): four short pages on the very first start, then Add Account.
@@ -175,6 +300,21 @@ class Application(Adw.Application):
                 self.model.refresh()
                 self.push.update()
         self.window.present()
+
+    def update_dock(self):
+        """Karte 4b9e04a4: the dock shows the unread mails in the inboxes, and notifications of read mails go."""
+        if self.model is None or not self.get_application_id() == APP_ID:
+            return
+        from .dock import Dock
+        if not hasattr(self, "dock"):
+            self.dock = Dock(self, APP_ID + ".desktop")
+        try:
+            notes = self._notes()
+            for note_id in notes.leftovers(self.model.inboxes()) + notes.read_ones():
+                self.withdraw_notification(note_id)
+            self.dock.count(sum(self.model.store.unread(a, b) for a, b in self.model.inboxes()))
+        except Exception:
+            pass   # a locked or closing database: the next change tries again
 
     def do_shutdown(self):
         if self.push:
@@ -219,6 +359,7 @@ class Application(Adw.Application):
             n = Gio.Notification.new(_("{n} neue E-Mails", n=len(mails)))
             n.set_body(", ".join(dict.fromkeys(m.header.sender or m.header.sender_address for m in mails)))
             self.send_notification("neu", n)
+            self._remember("neu", mails)
             return
         for m in mails:
             n = Gio.Notification.new(m.header.sender or m.header.sender_address)
@@ -226,6 +367,17 @@ class Application(Adw.Application):
             if m.header.message_id:
                 n.set_default_action("app.open-message(" + GLib.Variant("s", m.header.message_id).print_(True) + ")")
             self.send_notification(f"mail-{m.account}-{m.header.uid}", n)
+            self._remember(f"mail-{m.account}-{m.header.uid}", [m])
+
+    def _notes(self):
+        if not hasattr(self, "notes"):
+            from .dock import Notes
+            self.notes = Notes(self.model.store)
+        return self.notes
+
+    def _remember(self, note_id, mails):
+        if self.model is not None and self.get_application_id() == APP_ID:
+            self._notes().add(note_id, mails)
 
 
 def demo():

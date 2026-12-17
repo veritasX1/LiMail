@@ -370,7 +370,7 @@ class Card(Gtk.Box):
             self.recipient_texts = (note, self.recipient_texts[1])
             self.recipients.set_markup(note)
         allowed = model.remote_allowed(mail)
-        dark = theme.dark()
+        dark = theme.dark() and model.store.setting("dunkle_mails") != "0"   # Mac: „Dunkle Hintergründe für E-Mails“
         if body.html:
             prepared = safehtml.prepare(body.html, load_remote=allowed, dark=dark, cid=body.cid)
         else:

@@ -98,6 +98,11 @@
     {
      "titel": "Ohne Internet",
      "text": "Ohne Verbindung landet eine gesendete E-Mail im Postausgang und geht hinaus, sobald du wieder online bist. Gelesene E-Mails liegen verschlüsselt auf dem Gerät, sodass du sie auch offline öffnen kannst."
+    },
+    {
+     "titel": "Rechtschreibung",
+     "nur": "ubuntu",
+     "text": "Unbekannte Wörter sind rot gewellt unterstrichen; ein Rechtsklick zeigt Vorschläge und „lernen“. Einstellungen › Verfassen › „Rechtschreibung prüfen“: beim Eingeben, vor dem Senden oder nie. Geprüft wird mit den Wörterbüchern dieses Computers, Zitate bleiben unberührt."
     }
    ]
   },
@@ -226,6 +231,11 @@
     {
      "titel": "Deine E-Mails auf dem Gerät",
      "text": "Die E-Mails, die LiMail auf dem Gerät aufbewahrt, sind verschlüsselt. Der Schlüssel liegt im Schlüsselbund von Ubuntu bzw. im Android-Keystore, Passwörter nie im Klartext."
+    },
+    {
+     "titel": "Auf einen neuen Computer umziehen",
+     "text": "LiMail verschlüsselt seine Datenbank mit einem Schlüssel aus dem Schlüsselbund. Kopierst du den Ordner ~/.local/share/limail auf einen neuen Computer, fehlt dort dieser Schlüssel. LiMail zeigt dann „Mail-Datenbank lässt sich nicht öffnen“ und verändert nichts. Öffne auf dem alten Computer „Passwörter und Verschlüsselung“ (Seahorse), dort „Anmeldung“ › „LiMail – Schlüssel der Mail-Datenbank“, zeige das Passwort und kopiere es. Auf dem neuen Computer wählst du „Schlüssel eingeben …“ und fügst es ein. LiMail prüft den Schlüssel an der Datenbank, bevor er gespeichert wird. Ohne den alten Schlüssel wählst du „Neu beginnen“: Die alte Datenbank bleibt im Ordner liegen, und LiMail holt die E-Mails wieder vom Server.",
+     "nur": "ubuntu"
     },
     {
      "titel": "Signieren und verschlüsseln",

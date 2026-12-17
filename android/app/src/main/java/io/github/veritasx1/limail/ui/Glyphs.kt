@@ -14,8 +14,10 @@ import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.unit.Dp
+import li.material.LiSymbolStrich
 
-/** LiMail's own symbols, drawn in the manner of SF Symbols (regular weight, round ends) – no Apple artwork. */
+/** LiMail's own symbols, drawn in the manner of SF Symbols (round ends) – no Apple artwork. The line weight comes from
+ *  LiMaterial's LiSymbolStrich, staggered by size and use like SF Symbols (card e0005801: 1,9/24 was 1,5–1,9× too thick). */
 enum class Glyph { Back, Chevron, Search, Compose, Filter, FilterOn, Inbox, Inboxes, Sent, Drafts, Trash, Archive, Junk, Folder, Flag, Star, Reply, ReplyAll, Forward, Move, Paperclip, More, Envelope, ArrowUp, Shield, Close, Check, Photo, Calendar, Clock, Handle, Person, Cart, Megaphone, Tag, Gear, BellOff, Lock, Seal, Share, Bell }
 
 @Composable
@@ -25,7 +27,15 @@ fun GlyphIcon(glyph: Glyph, color: Color, size: Dp, modifier: Modifier = Modifie
 
 private fun DrawScope.drawGlyph(glyph: Glyph, color: Color) {
     val s = size.minDimension / 24f
-    val stroke = Stroke(width = 1.9f * s, cap = StrokeCap.Round, join = StrokeJoin.Round)
+    val area = size.minDimension / density   // the symbol's size in dp
+    fun weight(g: LiSymbolStrich.Gewicht) = LiSymbolStrich.dp(area, g) * density
+    val main = when (glyph) {
+        Glyph.Compose, Glyph.Check -> LiSymbolStrich.Gewicht.MEDIUM   // Apple: Verfassen 1,6 pt bei 18,5 pt
+        Glyph.Close -> LiSymbolStrich.Gewicht.FETT                    // Apple: × 2,1 pt bei 17 pt
+        else -> LiSymbolStrich.Gewicht.REGULAR                         // Listen und Leisten: 1,1–1,4 pt bei 20 pt
+    }
+    val stroke = Stroke(width = weight(main), cap = StrokeCap.Round, join = StrokeJoin.Round)
+    val semibold = Stroke(weight(LiSymbolStrich.Gewicht.SEMIBOLD), cap = StrokeCap.Round, join = StrokeJoin.Round)
     fun path(vararg points: Pair<Float, Float>, close: Boolean = false) = Path().apply {
         moveTo(points[0].first * s, points[0].second * s)
         points.drop(1).forEach { lineTo(it.first * s, it.second * s) }
@@ -35,11 +45,11 @@ private fun DrawScope.drawGlyph(glyph: Glyph, color: Color) {
     fun box(x: Float, y: Float, w: Float, h: Float, r: Float) =
         drawRoundRect(color, Offset(x * s, y * s), Size(w * s, h * s), CornerRadius(r * s), style = stroke)
     when (glyph) {
-        Glyph.Back -> drawPath(path(15f to 4.5f, 7.5f to 12f, 15f to 19.5f), color, style = Stroke(2.6f * s, cap = StrokeCap.Round, join = StrokeJoin.Round))
-        Glyph.Chevron -> drawPath(path(9f to 5f, 16f to 12f, 9f to 19f), color, style = Stroke(2.2f * s, cap = StrokeCap.Round, join = StrokeJoin.Round))
+        Glyph.Back -> drawPath(path(15f to 4.5f, 7.5f to 12f, 15f to 19.5f), color, style = semibold)
+        Glyph.Chevron -> drawPath(path(9f to 5f, 16f to 12f, 9f to 19f), color, style = semibold)
         Glyph.Search -> {
             drawCircle(color, 7f * s, Offset(10.5f * s, 10.5f * s), style = stroke)
-            drawPath(path(15.6f to 15.6f, 21f to 21f), color, style = Stroke(2.4f * s, cap = StrokeCap.Round))
+            drawPath(path(15.6f to 15.6f, 21f to 21f), color, style = semibold)
         }
         Glyph.Compose -> {  // square and pencil
             line(13f to 4.5f, 6f to 4.5f, 3.5f to 7f, 3.5f to 18f, 6f to 20.5f, 17f to 20.5f, 19.5f to 18f, 19.5f to 11f)
@@ -87,8 +97,9 @@ private fun DrawScope.drawGlyph(glyph: Glyph, color: Color) {
             line(5.4f to 11.1f, 5.4f to 2.4f, 18.6f to 2.4f, 18.6f to 11.1f)
             line(2.25f to 9.9f, 2.25f to 21.6f, 21.75f to 21.6f, 21.75f to 9.9f)
             line(2.4f to 10.8f, 12f to 16.8f, 21.6f to 10.8f)
-            drawCircle(color, 3.5f * s, Offset(12f * s, 7.35f * s), style = Stroke(1.7f * s))
-            drawLine(color, Offset(9.7f * s, 9.65f * s), Offset(14.3f * s, 5.05f * s), 1.7f * s, cap = StrokeCap.Round)
+            val thin = weight(LiSymbolStrich.Gewicht.DUENN)
+            drawCircle(color, 3.5f * s, Offset(12f * s, 7.35f * s), style = Stroke(thin))
+            drawLine(color, Offset(9.7f * s, 9.65f * s), Offset(14.3f * s, 5.05f * s), thin, cap = StrokeCap.Round)
         }
         Glyph.Folder -> line(3f to 6f, 3f to 19.5f, 21f to 19.5f, 21f to 8f, 11.5f to 8f, 9.5f to 5f, 3f to 5f, 3f to 6f)
         Glyph.Flag -> {
@@ -210,7 +221,7 @@ private fun DrawScope.drawGlyph(glyph: Glyph, color: Color) {
             line(12f to 14f, 12f to 2.5f); line(8f to 6.5f, 12f to 2.5f, 16f to 6.5f)
         }
         Glyph.ArrowUp -> {  // the send arrow
-            val bold = Stroke(2.6f * s, cap = StrokeCap.Round, join = StrokeJoin.Round)
+            val bold = Stroke(weight(LiSymbolStrich.Gewicht.FETT), cap = StrokeCap.Round, join = StrokeJoin.Round)
             drawPath(path(12f to 19f, 12f to 5.5f), color, style = bold)
             drawPath(path(6f to 11f, 12f to 5f, 18f to 11f), color, style = bold)
         }

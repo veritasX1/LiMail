@@ -696,6 +696,7 @@ enum class LiGlas(
             eckePx: Float,
             scharf: Shader? = null,
             einfach: Boolean = false,
+            grundFrostPx: Float = 0f,
         ): Shader {
             // Kyant: Brechung allein (Sättigung im Farbfilter, Unschärfe in der Fassung); hell/dunkel ändert nur die
             // Unschärfe, nicht die Linse
@@ -728,6 +729,9 @@ enum class LiGlas(
             // In Bewegung ohne Rand-Frost: weich() tastet sonst je Pixel im Band 9-mal statt einmal ab – beim
             // Blättern zeichnen alle Ordner und Widgets jedes Bild neu (Zittern, Olaf 23.10.)
             linsenShader.setFloatUniform("bandFrost", if (einfach) 0f else if (debugBandFrost >= 0f) debugBandFrost else BAND_FROST)
+            // Leichter Frost auf der ganzen Fläche im selben Durchgang (9 Abtastungen, weich()), statt eigener
+            // Unschärfe-Ebene davor: LiMap 0.1.6 mit RenderEffect-Kette 11 % Ruckler auf dem g84 (Michelle 26.10.)
+            linsenShader.setFloatUniform("grundFrost", grundFrostPx)
             linsenShader.setFloatUniform("bandFlach", if (debugBandFlach >= 0f) debugBandFlach else BAND_FLACH_PT)
             linsenShader.setFloatUniform("saumAus", if (debugSaumAus >= 0f) debugSaumAus else SAUM_AUS_PT)
             val lupe = if (debugLupe >= 0f) debugLupe else if (kurve) 0f else LUPE
@@ -1037,6 +1041,7 @@ uniform float kurve;
 uniform float kurvePt[13];
 uniform float kurveSkala;
 uniform float bandFrost;
+uniform float grundFrost;
 uniform float bandFlach;
 uniform float saumAus;
 $FORM_AGSL
@@ -1119,7 +1124,7 @@ half4 main(float2 xy) {
     // ein Saum daraus wäre Regenbogen-Rauschen überall; Dispersion nur im Randband wie liquid-glass-studio)
     float2 rand = float2(0.0);
     float saum = farbsaum;
-    float frost = 0.0;
+    float frost = grundFrost;
     if (kurve > 0.0 && tiefe < linse) {
         // Blender-Platte: nach innen entlang der Normale; Normale aus einer Form mit Ecke ≥ Band, damit
         // sie im Band stetig bleibt – in den Ecken entstehen so die runden Lippen
@@ -1128,7 +1133,7 @@ half4 main(float2 xy) {
         rand = -n * kurveBei(t) * kurveSkala;
         d += rand;
         if (saumAus > 0.0) saum *= smoothstep(0.0, saumAus, t);
-        frost = bandFrost * length(rand);
+        frost = max(grundFrost, bandFrost * length(rand));
     } else if (tiefe < linse) {
         // Kreisprofil: am Rand am stärksten, zur Mitte hin weich auf null
         float x = clamp(1.0 - max(tiefe, 0.0) / linse, 0.0, 1.0);

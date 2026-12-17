@@ -57,7 +57,8 @@ object LiMaterialEffekt {
     @JvmStatic
     fun fensterUnschaerfe(window: Window, aussehen: LiMaterial.Aussehen): Boolean {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) return false
-        val radius = if (aussehen.unschaerfe) aussehen.radiusPx.toInt() else 0
+        // Fensterunschärfe braucht SurfaceFlinger – das In-App-Glas allein reicht nicht (Erikas g84, 11.11.2026).
+        val radius = if (aussehen.unschaerfe && LiMaterialRegel.fensterUnschaerfeMoeglich(window.context)) aussehen.radiusPx.toInt() else 0
         window.setBackgroundBlurRadius(radius)
         return radius > 0
     }

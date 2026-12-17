@@ -213,7 +213,7 @@ class Sidebar(Gtk.Box):
         if boxes:
             # Mac (card f9219d89): „Alle als gelesen markieren“ – also for „Alle Eingänge“.
             first = Gio.Menu()
-            first.append(_("Alle als gelesen markieren"), "side.all-read")
+            first.append(_("Alle Nachrichten als gelesen markieren"), "side.all-read")
             menu.append_section(None, first)
             action = Gio.SimpleAction.new("all-read", None)
             action.connect("activate", lambda *_a: self.model.mark_all_read(boxes))

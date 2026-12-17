@@ -8,6 +8,3 @@ keystore.properties
 *.apk
 .kotlin/
 homepage/download/
-
-# Eigene OAuth-Registrierungen (siehe oauth_clients.beispiel.json)
-linux/limail/oauth_clients.json

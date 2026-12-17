@@ -22,7 +22,7 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
-/** Cards 52d5c104 and b5693086 (Michelle 24.10., a Gmail and an own-domain account): two accounts with the same sender's name
+/** Cards 52d5c104 and b5693086 (Michelle 24.10., Olaf's Gmail and lisoftware.de): two accounts with the same sender's name
  *  are told apart by their „Beschreibung“; a new mail is written from the mailbox's account, and „Von:“ changes it – the
  *  signature goes along. Invented accounts. */
 @RunWith(RobolectricTestRunner::class)

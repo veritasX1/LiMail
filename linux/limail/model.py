@@ -467,6 +467,8 @@ class Model:
         if not mail.header.thread:
             return [mail]
         found = self.store.conversation(mail.account, mail.header.thread)
+        if self.store.setting("zugehoerige") == "0":   # Mac „Zugehörige E-Mails einbeziehen“ aus (card f9219d89)
+            found = [m for m in found if m.mailbox == mail.mailbox]
         # Same second (the server's arrival time): the later UID came later.
         found = sorted(found, key=lambda m: (m.header.date, m.header.uid))
         return (found[::-1] if self.newest_on_top() else found) or [mail]
@@ -827,6 +829,17 @@ class Model:
     def mark_read_on_open(self, mail):
         if self.filter_on:
             self._filter_kept = (self._filter_kept[0], mail.key)   # stays in „Ungelesen“ while it is open (fb4d3996)
+        # Mac „Verhalten beim Markieren als gelesen“ (card f9219d89): Standard = the opened one, Alle = its whole
+        # conversation, Nie = none.
+        behaviour = self.store.setting("gelesen_verhalten")
+        if behaviour == "nie":
+            return
+        if behaviour == "alle":
+            for other in self.conversation(mail):
+                if other.key != mail.key and not other.header.seen:
+                    self.store.set_seen(other.account, other.mailbox, other.header.uid, True)
+                    self.background(lambda o=other: self._quiet(lambda: self.backend.set_seen(o, True)))
+                    self.changed("mails")
         if mail.header.seen:
             return
         self.store.set_seen(mail.account, mail.mailbox, mail.header.uid, True)

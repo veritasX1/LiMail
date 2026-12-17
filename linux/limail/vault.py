@@ -7,6 +7,11 @@ import os
 SCHEMA_NAME = "io.github.veritasx1.LiMail"
 
 
+class KeyMissing(RuntimeError):
+    """A sealed database is there, but the keyring has no key for it (card 2bee39c9: move to a new computer).
+    A fresh key would never open it, so none is made."""
+
+
 class MemoryVault:
     """For tests and the demo: secrets only in memory."""
 
@@ -14,8 +19,15 @@ class MemoryVault:
         self._key = key or os.urandom(32)
         self._passwords = {}
 
-    def database_key(self):
+    def database_key(self, create=True):
+        if self._key is None:
+            if not create:
+                raise KeyMissing("Schlüssel der Mail-Datenbank fehlt")
+            self._key = os.urandom(32)
         return self._key
+
+    def set_database_key(self, key):
+        self._key = key
 
     def password(self, account):
         return self._passwords.get(account)
@@ -50,14 +62,21 @@ class KeyringVault:
         if not ok:
             raise RuntimeError("Schlüsselbund nicht erreichbar")
 
-    def database_key(self):
-        """Made once at random, then always the same."""
+    def database_key(self, create=True):
+        """Made once at random, then always the same. create=False: a sealed database is already there – then a missing
+        key is an error, never a fresh one (card 2bee39c9)."""
         found = self._lookup("datenbank")
         if found:
             return base64.b64decode(found)
+        if not create:
+            raise KeyMissing("Schlüssel der Mail-Datenbank fehlt im Schlüsselbund")
         fresh = os.urandom(32)
         self._store("datenbank", "LiMail – Schlüssel der Mail-Datenbank", base64.b64encode(fresh).decode())
         return fresh
+
+    def set_database_key(self, key):
+        """The key brought over from the old computer, after it opened the database (card 2bee39c9)."""
+        self._store("datenbank", "LiMail – Schlüssel der Mail-Datenbank", base64.b64encode(key).decode())
 
     def password(self, account):
         return self._lookup(f"konto-{account}")

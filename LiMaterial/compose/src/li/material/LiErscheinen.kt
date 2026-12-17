@@ -116,8 +116,10 @@ private suspend fun Animatable<Float, *>.feder(feder: LiBewegung.Feder, ziel: Fl
     var zuletzt = -1L
     while (!f.ruht) {
         val dt = withFrameNanos { t -> (if (zuletzt < 0) 1f / 60f else ((t - zuletzt) / 1e9f).coerceIn(0f, LiBewegung.MAX_SCHRITT_SEK)).also { zuletzt = t } }
+        android.os.Trace.beginSection("Li:feder")
         f.schritt(dt)
         snapTo(f.wert)
+        android.os.Trace.endSection()
     }
     snapTo(ziel)
 }

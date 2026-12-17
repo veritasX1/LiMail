@@ -15,7 +15,7 @@ gi.require_version("Adw", "1")
 gi.require_version("Graphene", "1.0")
 from gi.repository import Adw, Gdk, Gio, GLib, Graphene, Gtk, Pango
 
-from . import theme
+from . import spelling, theme
 from .i18n import _
 from .mail import draft as drafts
 
@@ -253,7 +253,21 @@ class ComposeWindow(Adw.Window):
         for name in ("list-bullet", "list-number"):
             buffer.create_tag(name, left_margin=TEXT_MARGIN + LIST_INDENT, indent=-gutter)
         buffer.create_tag("list-gap", letter_spacing=max(0, gutter - bullet) * Pango.SCALE)
-        buffer.connect("changed", lambda b: (style_quotes(b), style_lists(b), self.changed()))
+        buffer.connect("changed", lambda b: (style_quotes(b), style_lists(b), self.changed(), self._spell_later()))
+        # Rechtschreibung (card f9219d89): a wavy red line like the Mac, suggestions on right click.
+        buffer.create_tag("rechtschreibung", underline=Pango.Underline.ERROR)
+        self.spell = spelling.Checker()
+        self._spell_pending = None
+        spell_click = Gtk.GestureClick(button=3, propagation_phase=Gtk.PropagationPhase.CAPTURE)
+        spell_click.connect("pressed", self._spell_menu)
+        self.text.add_controller(spell_click)
+        spell_actions = Gio.SimpleActionGroup()
+        for name, run in (("use", self._spell_use), ("learn", self._spell_learn)):
+            action = Gio.SimpleAction.new(name, GLib.VariantType.new("s"))
+            action.connect("activate", lambda _a, v, run=run: run(v.get_string()))
+            spell_actions.add_action(action)
+        self.text.insert_action_group("spell", spell_actions)
+        self._spell_word = None
         # Enter in a list item starts the next one, Enter in an empty item ends the list – like Apple (card 064892c6).
         keys = Gtk.EventControllerKey(propagation_phase=Gtk.PropagationPhase.CAPTURE)
         keys.connect("key-pressed", self._list_enter)
@@ -547,7 +561,91 @@ class ComposeWindow(Adw.Window):
 
     # ---------- sending, saving, closing ----------
 
+    # ---------- Rechtschreibung (card f9219d89) ----------
+
+    def _spell_mode(self):
+        mode = self.model.store.setting("rechtschreibung")
+        return mode if mode in spelling.MODES else "eingeben"
+
+    def _spell_later(self):
+        if self._spell_pending is not None:
+            GLib.source_remove(self._spell_pending)
+        self._spell_pending = GLib.timeout_add(350, self._spell_now)
+
+    def _spell_found(self):
+        """(start, end) offsets in the buffer of the unknown words – quoted lines left alone (someone else wrote them)."""
+        buffer = self.text.get_buffer()
+        text = buffer.get_text(buffer.get_start_iter(), buffer.get_end_iter(), True)
+        found, at = [], 0
+        for line in text.split("\n"):
+            if not line.lstrip().startswith(">"):
+                found += [(at + a, at + b) for a, b in spelling.mistakes(self.spell, line)]
+            at += len(line) + 1
+        return found
+
+    def _spell_now(self, show=None):
+        self._spell_pending = None
+        buffer = self.text.get_buffer()
+        buffer.remove_tag_by_name("rechtschreibung", buffer.get_start_iter(), buffer.get_end_iter())
+        if (show or self._spell_mode() == "eingeben") and self.spell.available:
+            for a, b in self._spell_found():
+                buffer.apply_tag_by_name("rechtschreibung", buffer.get_iter_at_offset(a), buffer.get_iter_at_offset(b))
+        return False
+
+    def _spell_menu(self, _gesture, _n, x, y):
+        self.text.set_extra_menu(None)
+        self._spell_word = None
+        bx, by = self.text.window_to_buffer_coords(Gtk.TextWindowType.WIDGET, int(x), int(y))
+        ok, it = self.text.get_iter_at_location(bx, by)
+        tag = self.text.get_buffer().get_tag_table().lookup("rechtschreibung")
+        if not ok or not it.has_tag(tag):
+            return
+        start, end = it.copy(), it.copy()
+        if not start.starts_tag(tag):
+            start.backward_to_tag_toggle(tag)
+        if not end.ends_tag(tag):
+            end.forward_to_tag_toggle(tag)
+        word = start.get_text(end)
+        self._spell_word = (start.get_offset(), end.get_offset())
+        menu = Gio.Menu()
+        for s in self.spell.suggest(word):
+            item = Gio.MenuItem.new(s, None)
+            item.set_action_and_target_value("spell.use", GLib.Variant("s", s))
+            menu.append_item(item)
+        learn = Gio.MenuItem.new(_("„{word}“ lernen", word=word), None)
+        learn.set_action_and_target_value("spell.learn", GLib.Variant("s", word))
+        section = Gio.Menu()
+        section.append_item(learn)
+        menu.append_section(None, section)
+        self.text.set_extra_menu(menu)
+
+    def _spell_use(self, replacement):
+        if self._spell_word is None:
+            return
+        buffer = self.text.get_buffer()
+        a, b = self._spell_word
+        start, end = buffer.get_iter_at_offset(a), buffer.get_iter_at_offset(b)
+        buffer.begin_user_action()
+        buffer.delete(start, end)
+        buffer.insert(buffer.get_iter_at_offset(a), replacement)
+        buffer.end_user_action()
+
+    def _spell_learn(self, word):
+        self.spell.learn(word)
+        self._spell_now()
+
     def send(self):
+        if self._spell_mode() == "senden" and self.spell.available and self._spell_found() and not getattr(self, "_spell_ok", False):
+            # Mac „Vor dem Senden“: say so once, show the words, the user decides.
+            self._spell_now(show=True)
+            dialog = Adw.AlertDialog(heading=_("Rechtschreibfehler?"),
+                                     body=_("Einige Wörter kennt das Wörterbuch nicht – sie sind rot unterstrichen."))
+            dialog.add_response("fix", _("Korrigieren"))
+            dialog.add_response("send", _("Trotzdem senden"))
+            dialog.set_default_response("fix")
+            dialog.connect("response", lambda _d, r: r == "send" and (setattr(self, "_spell_ok", True), self.send()))
+            dialog.present(self)
+            return
         d = self.current()
         problem = self.model.send(self.window_id, d)
         if problem:

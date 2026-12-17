@@ -244,12 +244,15 @@ fun <K : Any> LiSeitenstapel(
     // Nur sichtbare Seiten sind komponiert: die oberste ruhende und was über ihr in Bewegung ist.
     val ab by remember { derivedStateOf { (schichten.indexOfLast { it.ruht }).coerceAtLeast(0) } }
     Box(modifier.fillMaxSize().onSizeChanged { breite[0] = it.width.toFloat() }) {
-        for (i in ab..schichten.lastIndex) {
+        // LiCut 8004767c (Michelle 0.90.3): die Schleife läuft über ALLE Schichten mit festem Schlüssel; verdeckte lassen
+        // nur ihren Inhalt weg. Begann sie bei [ab], rückte die oberste Seite beim Zur-Ruhe-Kommen an eine andere
+        // Stelle und wurde einmal ab- und wieder aufgebaut (Editor zweimal aufgebaut).
+        for (i in 0..schichten.lastIndex) {
             val s = schichten.getOrNull(i) ?: continue
             val ueber = schichten.getOrNull(i + 1)
             val bedient = s === schichten.lastOrNull { !it.geht }
             key(s) {
-                Box(
+                if (i >= ab) Box(
                     Modifier.fillMaxSize()
                         .graphicsLayer {
                             // die Seite darüber deckt zu 1 − lage: so weit gleitet diese mit nach links

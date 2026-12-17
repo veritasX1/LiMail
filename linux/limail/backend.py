@@ -811,6 +811,10 @@ class Backend:
             return _("Benutzername oder Passwort falsch.")
         except smtplib.SMTPRecipientsRefused as error:
             return _("Der Server hat diese Empfänger abgelehnt: {who}. Bitte prüfe die Adressen.", who=", ".join(error.recipients))
+        except (smtplib.SMTPSenderRefused, smtplib.SMTPDataError) as error:
+            # Umleiten keeps the other sender – many servers refuse that (Michelle 25.10.): say so plainly.
+            return _("Dein Mailserver lässt keine E-Mail mit fremdem Absender hinaus, deshalb geht Umleiten hier nicht. "
+                     "Leite die E-Mail stattdessen weiter. ({reason})", reason=plain(error))
         except (smtplib.SMTPException, NoConnection, OSError, imaplib.IMAP4.error) as error:
             return _("Die E-Mail konnte nicht umgeleitet werden: {reason}", reason=plain(error))
         return None

@@ -316,6 +316,34 @@ def test_sync_store_and_search(server):
     assert server.world.logins - logins == 0   # not one sign-in per mailbox and command (07.10.) – none: the line stays open (card 761bc242)
 
 
+def test_notifications_go_when_read_elsewhere(server):
+    """Karte 4b9e04a4: a notification is withdrawn once its mails are read – also when that happened on the phone –
+    and the notifications from before (nothing remembered them) go once, for every read inbox mail."""
+    from limail.dock import Notes
+    inbox = server.world.box("erika@limail.test")
+    for i in range(3):
+        inbox.add(mail("Bernd <bernd@limail.test>", "erika@limail.test", f"Gruß {i}", "Hallo."))
+    inbox.messages[2].flags.add("\\Seen")
+    store, back, model, account = setup_app(server)
+    assert back.sync() is None
+    notes = Notes(store)
+    old = notes.leftovers(model.inboxes())
+    uids = [m.header.uid for m in store.list([(account, "INBOX")]) if m.header.seen]
+    assert "neu" in old and [f"mail-{account}-{u}" for u in uids] == [i for i in old if i != "neu"]
+    assert notes.leftovers(model.inboxes()) == []          # only once
+    unread = sorted((m for m in store.list([(account, "INBOX")]) if not m.header.seen), key=lambda m: m.header.uid)
+    notes.add("mail-a", [unread[0]])
+    notes.add("neu", unread)
+    assert notes.read_ones() == []
+    inbox.messages[0].flags.add("\\Seen")                  # read on the phone
+    back.sync()
+    assert notes.read_ones() == ["mail-a"]
+    inbox.messages.pop(1)                                   # the other one deleted elsewhere
+    back.sync()
+    assert notes.read_ones() == ["neu"] and notes.read_ones() == []
+    assert sum(store.unread(a, b) for a, b in model.inboxes()) == 0
+
+
 def test_sync_fetches_only_new_headers_inbox_first(server):
     """Card 4da1fc23 (twin of SyncTest.onlyNewHeadersAndInboxFirst): known mails bring only their flags, whole headers
     come for new ones only, and the inbox is through before the server is asked for its mailboxes."""
@@ -1039,6 +1067,60 @@ def test_postfach_exportieren_und_importieren(server):
     imported = server.world.box("erika@limail.test", "Import &IBM- Eingang")   # IMAP-UTF-7 auf dem Draht
     assert len(imported.messages) == 2 and b"From the start" in imported.messages[0].raw
     assert time.gmtime(imported.messages[1].internal).tm_year == 2020
+
+
+def test_umleiten_verraet_keine_blindkopie(server):
+    """Michelle 25.10.: eine eigene gesendete E-Mail trägt in „Gesendet“ eine Bcc-Zeile – beim Umleiten (und überhaupt bei
+    send_raw) darf sie nie über die Leitung, auch nicht gefaltet."""
+    from limail.mail.client import without_bcc
+    raw = (b"From: Erika <erika@limail.test>\r\nTo: carla@limail.test\r\nBcc: geheim@limail.test,\r\n noch.geheimer@limail.test\r\n"
+           b"Resent-Bcc: auch@limail.test\r\nBCC : alt@limail.test\r\nSubject: Treffen\r\n\r\nBcc: im Text bleibt\r\n")
+    assert without_bcc(raw) == (b"From: Erika <erika@limail.test>\r\nTo: carla@limail.test\r\nSubject: Treffen\r\n\r\n"
+                                b"Bcc: im Text bleibt\r\n")
+    sent = server.world.box("erika@limail.test", "Sent")
+    sent.add(mail("Erika <erika@limail.test>", "carla@limail.test", "Treffen", extra="Bcc: geheim@limail.test"))
+    store, back, model, account = setup_app(server)
+    back.sync({account: ["Sent"]})
+    m = store.list([(account, "Sent")])[0]
+    assert back.redirect(m, "bernd@limail.test") is None
+    assert b"geheim@limail.test" not in server.sent[-1][2]
+
+
+def test_rechtschreibung():
+    """Card f9219d89, Mac „Rechtschreibung prüfen“: Enchant mit den Wörterbüchern des Systems; Adressen, Links und
+    Abkürzungen in Großbuchstaben bleiben ungeprüft. Ohne Enchant/Wörterbuch prüft LiMail einfach nicht."""
+    from limail import spelling
+    checker = spelling.Checker("de")
+    if not checker.available:
+        return
+    text = "Liebe Erika, ein Tset mit www.beispiel.de, erika@beispiel.de und der GmbH."
+    assert [text[a:b] for a, b in spelling.mistakes(checker, text)] == ["Tset"]
+    assert "Test" in checker.suggest("Tset")
+
+
+def test_darstellung_gelesen_verhalten_und_zugehoerige(server):
+    """Card f9219d89, Mac „Darstellung“: „Verhalten beim Markieren als gelesen“ (Standard/Alle/Nie) und „Zugehörige
+    E-Mails einbeziehen“ (aus = nur die Konversation in diesem Postfach)."""
+    inbox = server.world.box("erika@limail.test")
+    sent = server.world.box("erika@limail.test", "Sent")
+    inbox.add(mail("Bernd <bernd@limail.test>", "erika@limail.test", "Ausflug", message_id="<a1@x>"))
+    sent.add(mail("Erika <erika@limail.test>", "bernd@limail.test", "Re: Ausflug", message_id="<a2@x>", extra="In-Reply-To: <a1@x>\nReferences: <a1@x>"))
+    inbox.add(mail("Bernd <bernd@limail.test>", "erika@limail.test", "Re: Ausflug", message_id="<a3@x>",
+                   extra="In-Reply-To: <a2@x>\nReferences: <a1@x> <a2@x>"))
+    store, back, model, account = setup_app(server)
+    back.sync({account: ["Sent"]})
+    store._exec("UPDATE mails SET gelesen = 0")
+    newest = max(store.list([(account, "INBOX")]), key=lambda m: m.header.date)
+    assert len(model.conversation(newest)) == 3
+    store.set_setting("zugehoerige", "0")
+    assert {m.mailbox for m in model.conversation(newest)} == {"INBOX"}
+    store.set_setting("zugehoerige", "1")
+    store.set_setting("gelesen_verhalten", "nie")
+    model.mark_read_on_open(newest)
+    assert store.unread(account, "INBOX") == 2
+    store.set_setting("gelesen_verhalten", "alle")
+    model.mark_read_on_open(newest)
+    assert store.unread(account, "INBOX") == 0 and store.unread(account, "Sent") == 0
 
 
 def test_sortieren_nach(server):

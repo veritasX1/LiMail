@@ -18,16 +18,27 @@
 package li.material
 
 import android.app.UiModeManager
+import android.content.BroadcastReceiver
 import android.content.Context
+import android.content.Intent
+import android.content.IntentFilter
 import android.os.Build
+import android.os.PowerManager
 import android.view.WindowManager
 import android.view.accessibility.AccessibilityManager
 import java.util.function.Consumer
 
 /**
  * Die eine Stelle, die entscheidet, ob Unschärfe gezeichnet wird (LI-GESTALTUNG: schaltet das
- * System sie ab – Energiesparen, Bedienungshilfe, „Unschärfe auf Fensterebene zulassen“ aus –,
- * dann abgedunkelte, durchscheinende Fläche). `isCrossWindowBlurEnabled` deckt all das ab.
+ * System sie ab – Energiesparen, Bedienungshilfe –, dann abgedunkelte, durchscheinende Fläche).
+ *
+ * Zwei Arten (LiDio, Erikas moto g84 11.11.2026: Firmware -16-9 meldet
+ * `ro.surface_flinger.supports_background_blur` leer, `isCrossWindowBlurEnabled` = false – und das
+ * ganze Glas in der App war aus, sogar der Kreis um die Symbole):
+ * - [unschaerfeMoeglich]: Glas, das die App selbst zeichnet (RenderEffect/RuntimeShader auf
+ *   eigenem Inhalt). Braucht nur Android 12, kein Energiesparen und keinen erhöhten Kontrast.
+ * - [fensterUnschaerfeMoeglich]: Unschärfe hinter Fenstern, die SurfaceFlinger zeichnet
+ *   (Tastatur, Dialogfenster) – zusätzlich `isCrossWindowBlurEnabled`.
  *
  * „Transparenz reduzieren“ wie iOS (ad026645): Android hat dafür kein eigenes Signal, weder in
  * den Einstellungen noch in AccessibilityManager (geprüft bis API 37.2 und am moto g84). Deshalb
@@ -46,8 +57,14 @@ object LiMaterialRegel {
     fun unschaerfeMoeglich(context: Context): Boolean {
         if (erzwingeErsatz || Build.VERSION.SDK_INT < Build.VERSION_CODES.S) return false
         if (kontrastErhoeht(context)) return false
-        return context.getSystemService(WindowManager::class.java)?.isCrossWindowBlurEnabled ?: false
+        return context.getSystemService(PowerManager::class.java)?.isPowerSaveMode != true
     }
+
+    /** Unschärfe hinter Fenstern (SurfaceFlinger): [unschaerfeMoeglich] und das Gerät kann und darf sie. */
+    @JvmStatic
+    fun fensterUnschaerfeMoeglich(context: Context): Boolean =
+        unschaerfeMoeglich(context) &&
+            context.getSystemService(WindowManager::class.java)?.isCrossWindowBlurEnabled == true
 
     /** Kontraststufe über Standard oder „Text mit hohem Kontrast“ an (siehe oben). */
     @JvmStatic
@@ -74,6 +91,17 @@ object LiMaterialRegel {
         val listener = Consumer<Boolean> { melden() }
         wm.addCrossWindowBlurEnabledListener(context.mainExecutor, listener)
         val abmelden = mutableListOf({ wm.removeCrossWindowBlurEnabledListener(listener) })
+        // Energiesparen: früher über isCrossWindowBlurEnabled mitgemeldet, jetzt eigens.
+        val strom = object : BroadcastReceiver() {
+            override fun onReceive(c: Context?, i: Intent?) { melden() }
+        }
+        val filter = IntentFilter(PowerManager.ACTION_POWER_SAVE_MODE_CHANGED)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            context.registerReceiver(strom, filter, Context.RECEIVER_NOT_EXPORTED)   // Systemmeldungen kommen trotzdem an
+        } else {
+            context.registerReceiver(strom, filter)
+        }
+        abmelden += { runCatching { context.unregisterReceiver(strom) } }
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
             context.getSystemService(UiModeManager::class.java)?.let { ui ->
                 val kontrast = UiModeManager.ContrastChangeListener { melden() }

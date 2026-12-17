@@ -144,13 +144,15 @@ class QuickLook(Adw.Dialog):
             return self.other_view("image/*")
         self.texture = texture
         self.zoom = None  # None = fit
-        self.picture = Gtk.Picture(paintable=texture, content_fit=Gtk.ContentFit.CONTAIN, can_shrink=True,
+        # Michelle 12.11. (ea59b5d4): CONTAIN blew a 4×4 picture up to the whole window – SCALE_DOWN fits big ones and leaves small
+        # ones at their size, like Quick Look on the Mac (current_zoom() already stops at 1.0).
+        self.picture = Gtk.Picture(paintable=texture, content_fit=Gtk.ContentFit.SCALE_DOWN, can_shrink=True,
                                    hexpand=True, vexpand=True)
         self.scroller = Gtk.ScrolledWindow(child=self.picture, hexpand=True, vexpand=True)
 
         zoom_box = Gtk.Box(css_classes=["linked"])
         for icon, tooltip, step in (("zoom-out-symbolic", _("Verkleinern"), -1),
-                                    ("zoom-fit-best-symbolic", _("Einpassen"), 0),
+                                    ("limail-zoom-fit-symbolic", _("Einpassen"), 0),   # Yaru's looked like a folder
                                     ("zoom-in-symbolic", _("Vergrößern"), 1)):
             button = Gtk.Button(icon_name=icon, tooltip_text=tooltip)
             button.connect("clicked", lambda _b, s=step: self.step_zoom(s))

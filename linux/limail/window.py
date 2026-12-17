@@ -99,7 +99,7 @@ class MailWindow(Adw.ApplicationWindow):
         section.append(_("Account hinzufügen …"), "win.add-account")
         section.append(_("Intelligentes Postfach …"), "win.new-smart")
         section.append(_("Newsletter-Werkstatt …"), "win.newsletter")
-        section.append(_("Postfach importieren …"), "win.import-mbox")   # Mac: Ablage › Postfächer importieren (card f9219d89)
+        section.append(_("Postfächer importieren …"), "win.import-mbox")   # Mac: Ablage › Postfächer importieren (card f9219d89)
         menu.append_section(None, section)
         sort = Gio.Menu()   # Mac: Darstellung › Sortieren nach (card f9219d89)
         columns = Gio.Menu()

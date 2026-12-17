@@ -29,6 +29,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -53,12 +54,15 @@ import io.github.veritasx1.limail.mail.Providers
 @Composable
 fun SetupSheet(model: AppModel) {
     val colors = palette()
-    var name by remember { mutableStateOf("") }
-    var email by remember { mutableStateOf("") }
+    // Michelle 13.11. (Olaf's tablet): away to another app and back, name and address were gone – Android had ended LiMail
+    // in the background. What one typed survives that now; the password stays only in memory (it is not handed to the system's
+    // saved state), as on the iPhone.
+    var name by rememberSaveable { mutableStateOf("") }
+    var email by rememberSaveable { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
-    var description by remember { mutableStateOf("") }
-    var incoming by remember { mutableStateOf("") }
-    var outgoing by remember { mutableStateOf("") }
+    var description by rememberSaveable { mutableStateOf("") }
+    var incoming by rememberSaveable { mutableStateOf("") }
+    var outgoing by rememberSaveable { mutableStateOf("") }
     val state = model.setupState.value
     val busy = state == SetupState.Busy
     val problem = (state as? SetupState.Problem)?.message
@@ -138,7 +142,7 @@ fun SetupSheet(model: AppModel) {
 @Composable
 fun UntrustedDialog(server: io.github.veritasx1.limail.mail.UntrustedServer, onCancel: () -> Unit, onContinue: () -> Unit) {
     val colors = palette()
-    var details by remember { mutableStateOf(false) }
+    var details by rememberSaveable { mutableStateOf(false) }
     Box(Modifier.fillMaxSize().liAbdunkeln(androidx.compose.ui.graphics.Color(0x66000000)), contentAlignment = Alignment.Center) {
         Column(Modifier.liDialogFlaeche().padding(36.dp).fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(colors.cell)) {
             Column(Modifier.padding(start = 16.dp, end = 16.dp, top = 20.dp, bottom = 16.dp)) {

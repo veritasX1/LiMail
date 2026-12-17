@@ -14,6 +14,11 @@ from .mail.client import ARCHIVE, DRAFTS, JUNK, SENT, TRASH
 from .model import role_title
 
 
+def spelling_modes():
+    from .spelling import MODES
+    return MODES
+
+
 def _combo(title, labels, selected, on_change, subtitle=None):
     row = Adw.ComboRow(title=title, model=Gtk.StringList.new(labels), selected=max(0, selected))
     if subtitle:
@@ -302,6 +307,21 @@ class Preferences(Adw.Dialog):
         group.add(_switch(_("Gelesene E-Mails reduzieren"), m.collapse_read(), lambda on: (m.set_bool("gelesene_reduzieren", on), m.changed("mails"))))
         group.add(_switch(_("Neueste E-Mail oben"), m.newest_on_top(), lambda on: (m.set_bool("neueste_oben", on), m.changed("mails"))))
         page.add(group)
+        # Mac „Darstellung“ (card f9219d89, Handbuch cpmlprefview)
+        reading = Adw.PreferencesGroup(title=_("Lesen"))
+        behaviours = ("standard", "alle", "nie")
+        current = m.store.setting("gelesen_verhalten")
+        reading.add(_combo(_("Verhalten beim Markieren als gelesen"), [_("Standard"), _("Alle Nachrichten"), _("Nie")],
+                           behaviours.index(current) if current in behaviours else 0,
+                           lambda i: m.store.set_setting("gelesen_verhalten", behaviours[i]),
+                           _("Standard: die geöffnete E-Mail. Alle: ihre ganze Konversation.")))
+        reading.add(_switch(_("Zugehörige E-Mails einbeziehen"), m.store.setting("zugehoerige") != "0",
+                            lambda on: (m.set_bool("zugehoerige", on), m.changed("mails")),
+                            _("Eine Konversation zeigt auch Antworten aus anderen Postfächern, etwa „Gesendet“.")))
+        reading.add(_switch(_("Dunkle Hintergründe für E-Mails verwenden"), m.store.setting("dunkle_mails") != "0",
+                            lambda on: (m.set_bool("dunkle_mails", on), m.changed("mails")),
+                            _("Nur im dunklen Erscheinungsbild.")))
+        page.add(reading)
         cats = Adw.PreferencesGroup(title=_("Posteingang mit Kategorien"),
                                     description=_("Wichtiges, Transaktionen, Neuigkeiten, Werbung – nach festen Regeln auf diesem Computer, "
                                                   "ohne KI und ohne dass etwas das Gerät verlässt."))
@@ -337,6 +357,12 @@ class Preferences(Adw.Dialog):
                          seconds.index(m.undo_seconds()) if m.undo_seconds() in seconds else 1,
                          lambda i: m.store.set_setting("senden_widerrufen", seconds[i]),
                          _("So lange kannst du eine gesendete E-Mail mit Strg+Z zurückholen.")))
+        modes = list(spelling_modes())
+        current = m.store.setting("rechtschreibung")
+        group.add(_combo(_("Rechtschreibung prüfen"), [_("Beim Eingeben"), _("Vor dem Senden"), _("Nie")],
+                         modes.index(current) if current in modes else 0,
+                         lambda i: m.store.set_setting("rechtschreibung", modes[i]),
+                         _("Mit den Wörterbüchern dieses Computers – nichts verlässt ihn.")))   # card f9219d89
         group.add(_switch(_("Kennzeichnung An/Kopie"), m.store.setting("kennzeichnung_an_kopie") == "1",
                           lambda on: (m.store.set_setting("kennzeichnung_an_kopie", "1" if on else "0"), m.changed("mails")),
                           _("Zeigt in der Liste, ob du direkt angeschrieben bist oder in Kopie.")))

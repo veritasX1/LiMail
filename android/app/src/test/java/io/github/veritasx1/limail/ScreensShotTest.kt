@@ -841,6 +841,26 @@ class ScreensShotTest {
         compose.onNodeWithText("Hallo Erna, wir grillen ab 18 Uhr.").assertExists()
     }
 
+    /** Nur ein Anhang, kein Textteil (DMARC-Bericht, card 65862a34): kein „Wird geladen“, der Anhang steht da. */
+    @Test
+    fun attachmentOnlyMailIsNotStuckLoading() {
+        val store = emptyStore().also(::demo)
+        val backend = object : Backend by Fake(emptyMap()) {
+            override fun body(mail: Stored, step: (String) -> Unit) = Body.parse(("From: Bericht <bericht@beispiel.test>\r\n" +
+                "MIME-Version: 1.0\r\nContent-Type: application/gzip; name=\"bericht.xml.gz\"\r\n" +
+                "Content-Disposition: attachment; filename=\"bericht.xml.gz\"\r\nContent-Transfer-Encoding: base64\r\n\r\n" +
+                "H4sIAAAAAAAAA8tIzcnJBwCGphA2BQAAAA==\r\n").toByteArray())
+        }
+        val model = AppModel(store, backend, background = { it() }, main = { it() })
+        show(model, false)
+        compose.onNodeWithText(tr("Eingang")).performClick()
+        compose.onNodeWithText(tr("Grillfest am Samstag")).performClick()
+        compose.waitForIdle()
+        compose.onNodeWithText(tr("Wird geladen …")).assertDoesNotExist()
+        compose.onNodeWithText(tr("Erneut versuchen")).assertDoesNotExist()
+        compose.onNodeWithText("bericht.xml.gz", substring = true).assertExists()
+    }
+
     /** Absender antippen → blockieren (banner, settings list, freigeben); Abmelden per Mail an die Liste. */
     @Test
     fun blockAndUnsubscribe() {

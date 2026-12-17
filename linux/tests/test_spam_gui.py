@@ -101,6 +101,29 @@ class Probe(app_module.Application):
         assert wait_for(lambda: any(f.endswith(".pdf") and os.path.getsize(os.path.join(out, f)) > 0 for f in os.listdir(out)), 15), os.listdir(out)
         eml = [f for f in os.listdir(out) if f.endswith(".eml")]
         assert eml and open(os.path.join(out, eml[0]), "rb").read().lstrip().split(b"\n")[0].count(b":"), eml
+        # Rechtschreibung (Paket 3): beim Eingeben rot unterstrichen, Zitate nicht; „Vor dem Senden“ fragt erst
+        from limail import spelling
+        if spelling.Checker("de").available:
+            before = set(w.compose_windows)
+            w.lookup_action("compose").activate(None); settle(0.6)
+            c = w.compose_windows[(set(w.compose_windows) - before).pop()]
+            buf = c.text.get_buffer()
+            buf.set_text("Ein Tset mit Fehler\n> Ein Tset im Zitat")
+            settle(0.8)
+            tag = buf.get_tag_table().lookup("rechtschreibung")
+            assert buf.get_iter_at_offset(5).has_tag(tag) and not buf.get_iter_at_offset(0).has_tag(tag)
+            assert not buf.get_iter_at_offset(len("Ein Tset mit Fehler\n> Ein T")).has_tag(tag)
+            shot(c, "25-rechtschreibung.png")
+            m.store.set_setting("rechtschreibung", "senden")
+            buf.set_text("Ein Tset"); settle(0.6)
+            assert not buf.get_iter_at_offset(5).has_tag(tag)        # „Vor dem Senden“: beim Tippen nichts
+            c.to.set_text("bernd@limail.test")
+            c.send(); settle(0.5)
+            assert c.get_visible_dialog() is not None and buf.get_iter_at_offset(5).has_tag(tag)
+            c.get_visible_dialog().force_close()
+            m.store.set_setting("rechtschreibung", "eingeben")
+            c.destroy()   # without „Entwurf sichern?“
+            settle(0.3)
         # Papierkorb endgültig löschen (Dialog, dann wirklich)
         trash = m.store.mailbox_of(account.id, TRASH)
         m.trash([mail]); settle(1.5)
